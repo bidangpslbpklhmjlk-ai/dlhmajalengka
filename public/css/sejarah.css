@@ -1,0 +1,185 @@
+/* =========================================================
+   HEADER TRANSPARAN & BLUR (GLASSMORPHISM)
+========================================================= */
+/* Header Saat di Paling Atas (Transparan & Blur) */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.25); /* Tanpa !important */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+    z-index: 1000;
+}
+
+header.scrolled {
+    background-color: #069cf9;
+    backdrop-filter: blur(2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding
+}
+/* Pastikan semua teks menu di header berwarna putih terang */
+
+
+/* =========================================================
+   BANNER GAMBAR FULL SAMPAI UJUNG ATAS
+========================================================= */
+.page-banner {
+    margin-top: 0 !important; /* Banner langsung nempel di paling atas viewport */
+    padding-top: 150px !important; /* Ruang atas agar path/judul tidak tertimpa header */
+    padding-bottom: 100px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    width: 100%;
+    background-image:url("/assets/img/ciremai.jpeg");
+}
+/* 2. Menyelaraskan posisi banner agar menempel ke paling atas layar */
+.page-banner {
+    margin-top: 0; /* Menghilangkan jarak di atas banner */
+    padding-top: 140px; /* Memberi ruang di dalam banner agar teks tidak tertutup navbar */
+}
+
+/* =========================================================
+   SUB-PAGE BANNER & OVERLAPPING CONTENT CARD
+========================================================= */
+
+/* 1. Page Banner Area */
+.page-banner {
+    position: relative;
+    /* Margin-top mendorong banner ke Bawah header yang fixed (sesuaikan dengan tinggi header Anda) */
+    margin-top: 90px; 
+    /* Padding bawah dibuat lebih besar (100px) untuk ruang overlap kartu putih */
+    padding: 50px 20px 100px 20px; 
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Layer overlay gelap agar teks dan gambar background kontras */
+.page-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2; /* Menjaga konten banner di atas overlay gelap */
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* 2. Breadcrumb Navigation (Sesuai Gambar) */
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(13px, 1.5vw, 15px);
+    color: #e5e7eb;
+    margin-bottom: 12px; 
+}
+
+/* Garis aksen biru kecil di sebelah kiri tulisan "Beranda" */
+.breadcrumb-line {
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background-color: #069cf9;
+    margin-right: 4px;
+}
+
+.breadcrumb a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+    color: #069cf9;
+}
+
+.breadcrumb .divider {
+    color: #9ca3af;
+    margin: 0 2px;
+}
+
+.breadcrumb .active {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* 3. Banner Title */
+.page-title {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* =========================================================
+   OVERLAPPING CONTENT SECTION (KARTU DI TENGAH SECTION PUTIH)
+========================================================= */
+
+.page-content-section {
+    position: relative;
+    z-index: 10;
+    /* Menarik section melayang sedikit ke atas banner */
+    margin-top: -60px; 
+    /* Padding atas dan bawah dibuat seimbang (60px) agar card pas di tengah */
+    padding: 60px 20px; 
+    background-color:  #c3c6ca; /* Latar belakang section putih/terang */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content-card {
+    width: 100%;
+    max-width: 1100px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: clamp(30px, 5vw, 50px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 0 auto; /* Memastikan posisi horizontal tepat di tengah */
+}
+
+.card-header-title {
+    margin-bottom: 24px;
+    text-align: center; 
+}
+
+.card-header-title h2 {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.card-body-content p {
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+
+}
+
+/* Foto di dalam isi sejarah: tampil di tengah */
+.card-body-content img {
+    display: block;
+    margin: 28px auto;
+    max-width: 100%;
+    height: 500px;
+    border-radius: 12px;
+}

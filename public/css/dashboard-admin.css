@@ -1,0 +1,173 @@
+:root {
+    --dlh-primary: #069cf9;
+    --dlh-primary-dark: #047cc7;
+    --dlh-primary-soft: rgba(6, 156, 249, 0.14);
+}
+
+body {
+    background-color: #f4f7fb;
+    overflow-x: hidden;
+}
+
+/* ================= TOPBAR MOBILE ================= */
+.mobile-topbar {
+    background: linear-gradient(135deg, var(--dlh-primary) 0%, var(--dlh-primary-dark) 100%);
+    z-index: 1030;
+}
+
+.topbar-logo {
+    height: 36px;
+    width: auto;
+    background: #ffffff;
+    padding: 3px;
+    border-radius: 6px;
+}
+
+.text-primary-dlh {
+    color: var(--dlh-primary-dark) !important;
+}
+
+/* ================= SIDEBAR (OVERRIDE OFFCANVAS BOOTSTRAP 5) ================= */
+.sidebar,
+.offcanvas-md.sidebar {
+    --bs-offcanvas-bg: #069cf9;
+    --bs-offcanvas-color: #ffffff;
+    background: linear-gradient(180deg, var(--dlh-primary) 0%, var(--dlh-primary-dark) 100%) !important;
+    color: #ffffff !important;
+    overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+    .sidebar,
+    .offcanvas-md.sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+}
+
+.logo-box {
+    background-color: rgb(255, 255, 255);
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.92) !important;
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.35;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: var(--dlh-primary-dark) !important;
+    background-color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar .btn-toggle {
+    color: rgba(255, 255, 255, 0.92) !important;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+}
+
+.sidebar .btn-toggle:hover,
+.sidebar .btn-toggle[aria-expanded="true"] {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sidebar .btn-toggle::after {
+    content: "\F282";
+    font-family: "bootstrap-icons";
+    transition: transform 0.2s ease;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.sidebar .btn-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}
+
+/* Submenu */
+.sub-menu {
+    padding-left: 0.75rem;
+    margin-left: 0.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    list-style: none;
+}
+
+.sub-menu .nav-link {
+    font-size:12px
+}
+
+/* ================= BADGE JUMLAH DATA DI SIDEBAR ================= */
+.sidebar .menu-count {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    align-self: center;
+}
+
+.sidebar .nav-link:hover .menu-count,
+.sidebar .nav-link.active .menu-count {
+    background-color: var(--dlh-primary-soft);
+    color: var(--dlh-primary-dark);
+}
+
+/* ================= KARTU STATISTIK DASHBOARD ================= */
+/* Khusus halaman Dashboard (tema & sidebar ada di sidebar-admin.css) */
+
+.border-dlh { border-color: var(--dlh-primary) !important; }
+
+.stat-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+a:hover > .stat-card {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .08) !important;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .75rem;
+    font-size: 1.35rem;
+    background: var(--dlh-primary-soft);
+    color: var(--dlh-primary-dark);
+}
+
+.stat-number { font-size: 1.6rem; line-height: 1.1; }
+.stat-card.is-empty .stat-number { color: #adb5bd !important; }
+
+.section-title {
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #6c757d;
+    font-weight: 700;
+}

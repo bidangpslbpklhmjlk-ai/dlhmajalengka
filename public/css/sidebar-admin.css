@@ -1,0 +1,188 @@
+ body {  
+       background-color: #f1f5f9;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       overflow-x: hidden;
+} 
+        .sidebar { min-height: 100vh; background-color: #069cf9; color: white; }
+        .sidebar .nav-link { color: rgba(255, 255, 255, 0.8); border-radius: 0.5rem; padding: 0.65rem 1rem; font-size: 0.9rem; margin-bottom: 4px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { color: #fff; background: #0000005e; }
+        .main-content { padding: 2rem; }
+        .table-card { background: #fff; border-radius: 1rem; border: none; box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.04); }
+        .tema-cell { max-width: 260px; }
+        .dropdown-menu .dropdown-item { white-space: normal; word-break: break-word; font-size: 0.8rem; }
+        .thumb { width: 84px; height: 56px; border-radius: 8px; object-fit: cover; background: #e2e8f0; }
+        .judul-cell { max-width: 380px; }
+        .file-ico { font-size: 1.6rem; line-height: 1; }
+        .ico-pdf { color: #e5484d; } .ico-word { color: #2b6cb0; } .ico-excel { color: #1f9d55; } .ico-ppt { color: #e8590c; } .ico-other { color: #6b7a8d; }
+        .avatar-preview { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+
+:root {
+    --dlh-primary: #069cf0;
+    --dlh-primary-dark: #0580c6;
+    --dlh-primary-soft: rgba(6, 156, 240, 0.14);
+}
+
+.text-primary-dlh { color: var(--dlh-primary-dark) !important; }
+
+/* ---------- Topbar HP ---------- */
+.mobile-topbar {
+    background: var(--dlh-primary);
+    z-index: 1030;
+}
+.topbar-logo {
+    height: 36px;
+    width: auto;
+    background: #fff;
+    padding: 3px;
+    border-radius: 6px;
+}
+
+/* ---------- Sidebar ---------- */
+#adminSidebar.sidebar {
+    --bs-offcanvas-bg: var(--dlh-primary);
+    --bs-offcanvas-color: #fff;
+    --bs-offcanvas-width: 290px;
+    background: var(--dlh-primary) !important;
+    color: #fff !important;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .45) transparent;
+}
+
+@media (min-width: 768px) {
+    #adminSidebar.sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        align-self: flex-start;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 2px 0 12px rgba(5, 128, 198, .25);
+    }
+    #adminSidebar .offcanvas-body {
+        flex: 1 1 auto !important;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+    #adminSidebar .offcanvas-body::-webkit-scrollbar { display: none; }
+}
+
+#adminSidebar .logo-box {
+    background: #fff;
+    width: 100%;
+    padding: .6rem .75rem;
+}
+#adminSidebar .logo-box img {
+    max-height: 54px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Semua tautan & tombol grup memiliki tampilan yang sama */
+#adminSidebar .nav-link,
+#adminSidebar .btn-toggle {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: .15rem;
+    padding: .6rem .85rem;
+    border: 0;
+    background: transparent;
+    border-radius: .6rem;
+    color: rgba(255, 255, 255, .96) !important;
+    font-size: .9rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+#adminSidebar .nav-link:hover,
+#adminSidebar .btn-toggle:hover,
+#adminSidebar .btn-toggle[aria-expanded="true"] {
+    background: rgba(255, 255, 255, .18);
+    color: #fff !important;
+}
+
+#adminSidebar .nav-link.active {
+    background: #fff;
+    color: var(--dlh-primary-dark) !important;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+}
+
+/* Tombol grup (Profil, Informasi, ...) */
+#adminSidebar .btn-toggle { justify-content: space-between; cursor: pointer; }
+#adminSidebar .btn-toggle > span { display: flex; align-items: center; }
+#adminSidebar .btn-toggle::after {
+    content: "\F282";
+    font-family: "bootstrap-icons";
+    font-size: .75rem;
+    transition: transform .2s ease;
+    flex-shrink: 0;
+}
+#adminSidebar .btn-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+
+/* Submenu */
+#adminSidebar .sub-menu {
+    list-style: none;
+    padding: 0 0 0 .5rem;
+    margin: .25rem 0 .5rem 1.15rem;
+    border-left: 2px solid rgba(255, 255, 255, .35);
+}
+#adminSidebar .sub-menu .nav-link {
+    font-size: .8rem;
+    padding: .45rem .6rem;
+    margin-bottom: 2px;
+}
+#adminSidebar .sub-menu .nav-link .bi-dot { font-size: 1.1rem; margin-left: -.35rem; }
+
+/* Badge jumlah data */
+#adminSidebar .menu-count {
+    margin-left: auto;
+    min-width: 1.7rem;
+    background: rgba(255, 255, 255, .25);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 600;
+}
+#adminSidebar .nav-link.active .menu-count {
+    background: var(--dlh-primary-soft);
+    color: var(--dlh-primary-dark);
+}
+
+/* ---------- Konten halaman ---------- */
+.main-content { padding: 2rem; }
+.table-card { background: #fff; border-radius: 1rem; border: none; box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .04); }
+.tema-cell { max-width: 260px; }
+.dropdown-menu .dropdown-item { white-space: normal; word-break: break-word; font-size: .8rem; }
+.thumb { width: 84px; height: 56px; border-radius: 8px; object-fit: cover; background: #e2e8f0; }
+.judul-cell { max-width: 380px; }
+.file-ico { font-size: 1.6rem; line-height: 1; }
+.ico-pdf { color: #e5484d; } .ico-word { color: #2b6cb0; } .ico-excel { color: #1f9d55; } .ico-ppt { color: #e8590c; } .ico-other { color: #6b7a8d; }
+.avatar-preview { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+
+/* ---------- Tombol utama mengikuti warna tema ---------- */
+.btn-success,
+.btn-primary {
+    --bs-btn-bg: var(--dlh-primary);
+    --bs-btn-border-color: var(--dlh-primary);
+    --bs-btn-hover-bg: var(--dlh-primary-dark);
+    --bs-btn-hover-border-color: var(--dlh-primary-dark);
+    --bs-btn-active-bg: var(--dlh-primary-dark);
+    --bs-btn-active-border-color: var(--dlh-primary-dark);
+    --bs-btn-disabled-bg: var(--dlh-primary);
+    --bs-btn-disabled-border-color: var(--dlh-primary);
+}
+.btn-outline-primary,
+.btn-outline-success {
+    --bs-btn-color: var(--dlh-primary-dark);
+    --bs-btn-border-color: var(--dlh-primary);
+    --bs-btn-hover-bg: var(--dlh-primary);
+    --bs-btn-hover-border-color: var(--dlh-primary);
+    --bs-btn-active-bg: var(--dlh-primary-dark);
+    --bs-btn-active-border-color: var(--dlh-primary-dark);
+}
+

@@ -1,0 +1,15 @@
+ body {
+            /* Menggunakan background image dengan penyesuaian ukuran layar */
+            background-image: url("/assets/img/bg-admin.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+.card-login {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+        }

@@ -1,0 +1,117 @@
+/* Styling Halaman Detail Berita */
+.article-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px !important;
+}
+
+.article-header {
+    margin-bottom: 25px;
+}
+
+.article-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.article-date {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.article-title {
+    font-size: 1.8rem;
+    color: #222;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.article-author-info {
+    display: flex;
+    gap: 20px;
+    font-size: 0.85rem;
+    color: #666;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.article-featured-image {
+    width: 100%;
+    max-height: 450px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.article-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.article-body p {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.article-body ul {
+    margin: 20px 0;
+    padding-left: 25px;
+}
+
+.article-body ul li {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* Bagikan Sosial Media */
+.article-share {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.share-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.share-btn:hover {
+    opacity: 0.85;
+}
+
+.share-btn.fb { background-color: #3b5998; }
+.share-btn.tw { background-color: #1da1f2; }
+.share-btn.wa { background-color: #25d366; }
+.share-btn.li { background-color: #0077b5; }
+
+/* Responsif untuk Layar Kecil */
+@media (max-width: 768px) {
+    .article-container {
+        padding: 20px !important;
+    }
+    .article-title {
+        font-size: 1.4rem;
+    }
+}

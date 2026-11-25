@@ -1,0 +1,165 @@
+/* =========================================================
+   HALAMAN GALERI (Foto & Video)
+   Dimuat SETELAH berita-list.css, karena memakai komponen
+   .nw-container, .nw-toolbar, .nw-search, .nw-perpage,
+   .nw-btn-view, .nw-empty dan .nw-pagination dari file itu.
+========================================================= */
+
+/* Teks kecil di bawah judul banner */
+.page-banner .gl-sub {
+    margin: 10px 0 0; max-width: 760px;
+    font-size: clamp(14px, 1.6vw, 18px); color: rgba(255, 255, 255, .92);
+}
+
+.gl-section { position: relative; z-index: 2; padding: 38px 20px 70px; }
+
+/* ---------- TAB FOTO / VIDEO ---------- */
+.gl-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+.gl-tab {
+    padding: 13px 30px; border-radius: 999px; background: #fff; border: 1px solid #dbe4f0;
+    color: #10243a; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .2s, box-shadow .2s;
+}
+.gl-tab:hover { background: #e6f5fe; }
+.gl-tab.active { background: #38bdf8; border-color: #38bdf8; color: #fff; box-shadow: 0 8px 20px rgba(56, 189, 248, .35); }
+
+/* ---------- KARTU FOTO ---------- */
+.gl-photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+.gl-photo {
+    position: relative; display: flex; flex-direction: column; text-align: left;
+    background: #fff; border: 0; padding: 0; border-radius: 16px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(15, 40, 70, .08); font-family: inherit;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.gl-photo:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(15, 40, 70, .14); }
+.gl-photo-img { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #e8eef6; }
+.gl-photo-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.gl-photo:hover .gl-photo-img img { transform: scale(1.06); }
+.gl-photo-info { display: block; padding: 12px 14px 14px; }
+.gl-photo-info strong {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 15px; font-weight: 800; line-height: 1.4; color: #10243a;
+}
+.gl-photo-info small { display: block; margin-top: 6px; font-size: 12.5px; color: #6b7a8d; }
+.gl-photo-info small i { margin-right: 4px; }
+.gl-zoom {
+    position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .92); color: #10243a; font-size: 14px;
+    opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s;
+}
+.gl-photo:hover .gl-zoom { opacity: 1; transform: scale(1); }
+
+/* Mode list (foto) */
+.gl-photo-grid.is-list { grid-template-columns: 1fr; gap: 16px; }
+.gl-photo-grid.is-list .gl-photo { flex-direction: row; align-items: center; }
+.gl-photo-grid.is-list .gl-photo-img { width: 260px; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.gl-photo-grid.is-list .gl-photo-info { padding: 14px 22px; }
+.gl-photo-grid.is-list .gl-photo-info strong { font-size: 18px; }
+
+/* ---------- KARTU VIDEO ---------- */
+.gl-video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+.gl-video {
+    display: flex; flex-direction: column; text-align: left;
+    background: #fff; border: 0; padding: 0; border-radius: 16px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(15, 40, 70, .08); font-family: inherit;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.gl-video:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(15, 40, 70, .14); }
+.gl-video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1a2b; }
+.gl-video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.gl-video:hover .gl-video-thumb img { transform: scale(1.05); }
+.gl-play {
+    position: absolute; top: 50%; left: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px;
+    border-radius: 50%; background: rgba(56, 189, 248, .92); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 24px; padding-left: 4px; box-sizing: border-box;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .3); transition: transform .25s ease, background .25s ease;
+}
+.gl-video:hover .gl-play { transform: scale(1.1); background: #1fa8e6; }
+.gl-badge {
+    position: absolute; right: 14px; bottom: 14px; padding: 5px 12px; border-radius: 8px;
+    background: rgba(15, 20, 30, .78); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .5px;
+}
+.gl-video-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 16px; }
+.gl-video-title {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 18px; font-weight: 800; line-height: 1.45; color: #10243a; margin: 0 0 18px;
+}
+.gl-video:hover .gl-video-title { color: #2f9bea; }
+.gl-video-date { margin-top: auto; border-top: 1px solid #e6ecf4; padding-top: 12px; font-size: 13px; color: #6b7a8d; }
+
+/* Mode list (video) */
+.gl-video-grid.is-list { grid-template-columns: 1fr; gap: 20px; }
+.gl-video-grid.is-list .gl-video { flex-direction: row; }
+.gl-video-grid.is-list .gl-video-thumb { width: 340px; aspect-ratio: 16 / 9; flex-shrink: 0; }
+.gl-video-grid.is-list .gl-video-body { justify-content: center; }
+.gl-video-grid.is-list .gl-video-date { margin-top: 0; }
+
+/* ---------- LIGHTBOX FOTO ---------- */
+.gl-lightbox {
+    position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+    background: rgba(8, 20, 35, .94); padding: 20px;
+}
+.gl-lightbox[hidden] { display: none; }
+.gl-lb-stage { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+.gl-lb-stage img { max-width: 92vw; max-height: 76vh; border-radius: 10px; object-fit: contain; background: #0b1a2b; }
+.gl-lb-cap { margin-top: 14px; text-align: center; color: #fff; max-width: 760px; }
+.gl-lb-cap strong { display: block; font-size: 17px; line-height: 1.4; }
+.gl-lb-cap small { display: block; margin-top: 4px; font-size: 13px; color: #aebed1; }
+.gl-lb-count { margin-top: 6px; font-size: 12px; color: #8fa3ba; }
+
+.gl-lb-btn {
+    position: absolute; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .14); color: #fff; font-size: 18px; transition: background .2s;
+}
+.gl-lb-btn:hover { background: #38bdf8; }
+.gl-lb-close { top: 18px; right: 18px; }
+.gl-lb-prev { left: 18px; top: 50%; margin-top: -23px; }
+.gl-lb-next { right: 18px; top: 50%; margin-top: -23px; }
+
+/* ---------- PEMUTAR VIDEO (MODAL) ---------- */
+.gl-modal {
+    position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+    background: rgba(8, 20, 35, .94); padding: 20px;
+}
+.gl-modal[hidden] { display: none; }
+.gl-modal-box { position: relative; width: min(960px, 100%); }
+.gl-player { aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+.gl-player video, .gl-player iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.gl-modal-cap { margin-top: 14px; color: #fff; }
+.gl-modal-cap strong { display: block; font-size: 18px; line-height: 1.4; }
+.gl-modal-cap small { display: block; margin-top: 4px; font-size: 13px; color: #aebed1; }
+.gl-modal-close {
+    position: absolute; top: -52px; right: 0; width: 42px; height: 42px; border: 0; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .14); color: #fff; font-size: 17px; transition: background .2s;
+}
+.gl-modal-close:hover { background: #38bdf8; }
+
+/* ---------- RESPONSIF ---------- */
+@media (max-width: 1200px) {
+    .gl-photo-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1000px) {
+    .gl-video-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+    .gl-photo-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .gl-photo-grid.is-list .gl-photo { flex-direction: column; align-items: stretch; }
+    .gl-photo-grid.is-list .gl-photo-img { width: 100%; }
+    .gl-modal-close { top: -50px; }
+}
+@media (max-width: 640px) {
+    .gl-video-grid { grid-template-columns: 1fr; }
+    .gl-video-grid.is-list .gl-video { flex-direction: column; }
+    .gl-video-grid.is-list .gl-video-thumb { width: 100%; }
+    .gl-tab { padding: 11px 22px; font-size: 14px; }
+    .gl-lb-prev { left: 8px; }
+    .gl-lb-next { right: 8px; }
+}
+@media (max-width: 420px) {
+    .gl-photo-grid { grid-template-columns: 1fr; }
+}

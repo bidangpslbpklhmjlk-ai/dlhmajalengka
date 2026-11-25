@@ -1,0 +1,159 @@
+/* =========================================================
+   BAGAN STRUKTUR ORGANISASI (gaya infografis)
+   Dimuat setelah bagan.css
+========================================================= */
+.content-card.ob-wide { max-width: 1280px; }
+
+:root {
+    --ob-line: #7ee0e6;
+    --ob-line-w: 2px;
+    --ob-head-1: #2f93a3;
+    --ob-head-2: #1b6b7c;
+    --ob-body: #eaf7f8;
+    --ob-text: #0f2f38;
+    --ob-gold: #f4c95d;
+}
+
+.ob-hint { display: none; text-align: center; font-size: 12px; color: #6b7280; margin: 0 0 10px; }
+.ob-scroll { overflow-x: auto; padding-bottom: 6px; }
+
+.ob-stage {
+    min-width: 1000px;
+    padding: 36px 28px 40px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 8% 12%, rgba(126,224,230,.18), transparent 38%),
+        radial-gradient(circle at 92% 90%, rgba(244,201,93,.14), transparent 40%),
+        linear-gradient(135deg, #0a3544 0%, #0f5666 55%, #0a4453 100%);
+}
+
+.ob-chart { position: relative; }
+
+/* ---------- KOTAK JABATAN ---------- */
+.ob-node, .ob-group {
+    position: relative;
+    z-index: 1;
+    width: 270px;
+    max-width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ob-body);
+    box-shadow: 0 6px 16px rgba(0,0,0,.28), 0 0 0 1px rgba(126,224,230,.45);
+}
+.ob-node-head {
+    background: linear-gradient(180deg, var(--ob-head-1), var(--ob-head-2));
+    color: #fff;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ob-node-body { padding: 10px 12px 12px; text-align: center; color: var(--ob-text); }
+.ob-name { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.ob-nip  { font-size: 11px; color: #355a63; margin-top: 3px; }
+.ob-photo {
+    width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--ob-head-1); margin: 0 auto 8px; display: block;
+}
+
+.ob-leader { width: 320px; box-shadow: 0 8px 22px rgba(0,0,0,.35), 0 0 0 2px var(--ob-gold); }
+.ob-leader .ob-node-head { background: linear-gradient(180deg, #3aa5b5, #1b6b7c); font-size: 14px; }
+.ob-leader .ob-name { font-size: 15px; }
+
+.ob-fungsional .ob-node-head { background: linear-gradient(180deg, #3d9aa8, #25788a); }
+
+/* ---------- KELOMPOK FUNGSIONAL ---------- */
+.ob-group-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.ob-chip { background: #fff; border-radius: 8px; padding: 8px 10px; text-align: center; color: var(--ob-text); box-shadow: inset 0 0 0 1px #cfe6e9; }
+.ob-chip-pos { font-size: 11px; color: #1b6b7c; font-weight: 600; margin-top: 2px; }
+
+/* ---------- KEPALA DINAS ---------- */
+.ob-top { display: flex; justify-content: center; }
+
+/* ---------- BARIS TENGAH (garis utama / trunk di tengah) ---------- */
+.ob-mid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 28px;
+    padding-bottom: 32px;
+}
+.ob-mid::before {              /* batang vertikal dari Kepala Dinas sampai ke garis bidang */
+    content: '';
+    position: absolute;
+    left: 50%; top: -28px; bottom: 0;
+    width: var(--ob-line-w);
+    transform: translateX(-50%);
+    background: var(--ob-line);
+}
+.ob-mid-left, .ob-mid-right { display: flex; flex-direction: column; align-items: center; }
+
+/* Baris dengan garis horizontal menuju batang tengah */
+.ob-hrow { display: flex; align-items: flex-start; width: 100%; }
+.ob-hrow::before, .ob-hrow::after { content: ''; flex: 1; height: var(--ob-line-w); margin-top: 19px; }
+.ob-to-right::after  { background: var(--ob-line); }
+.ob-to-left::before  { background: var(--ob-line); }
+
+/* Sekretaris -> anak-anaknya */
+.ob-stem { width: var(--ob-line-w); height: 26px; background: var(--ob-line); }
+.ob-subtree { display: flex; justify-content: center; max-width: 100%; }
+.ob-sub { position: relative; padding: 26px 8px 0; display: flex; justify-content: center; }
+.ob-sub .ob-node { width: 230px; }
+.ob-sub::before, .ob-sub::after {
+    content: ''; position: absolute; top: 0; width: 50%; height: var(--ob-line-w); background: var(--ob-line);
+}
+.ob-sub::before { left: 0; }
+.ob-sub::after  { left: 50%; }
+.ob-sub:first-child::before, .ob-sub:last-child::after { display: none; }
+.ob-sub:only-child::before, .ob-sub:only-child::after { display: none; }
+
+/* ---------- BARIS BIDANG ---------- */
+.ob-bidang-row { display: flex; justify-content: center; }
+.ob-bidang-col {
+    position: relative;
+    flex: 1 1 0;
+    max-width: 340px;
+    padding: 30px 10px 0;
+    display: flex; flex-direction: column; align-items: center;
+}
+.ob-bidang-col::before, .ob-bidang-col::after {
+    content: ''; position: absolute; top: 0; width: 50%; height: var(--ob-line-w); background: var(--ob-line);
+}
+.ob-bidang-col::before { left: 0; }
+.ob-bidang-col::after  { left: 50%; }
+.ob-bidang-col:first-child::before, .ob-bidang-col:last-child::after { display: none; }
+.ob-bidang-col:only-child::before, .ob-bidang-col:only-child::after { display: none; }
+
+/* Garis vertikal kecil dari garis datar ke kotak */
+.ob-stub {
+    position: absolute; top: 0; left: 50%;
+    width: var(--ob-line-w); height: 30px;
+    transform: translateX(-50%);
+    background: var(--ob-line);
+}
+.ob-sub .ob-stub { height: 26px; }
+
+/* Fungsional di bawah tiap bidang */
+.ob-kids {
+    position: relative;
+    width: 100%;
+    margin-top: 22px;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+}
+.ob-kids::before {
+    content: ''; position: absolute; left: 50%; top: -22px; bottom: 40px;
+    width: var(--ob-line-w); transform: translateX(-50%); background: var(--ob-line);
+}
+.ob-bidang-col > .ob-node { width: 100%; max-width: 300px; }
+.ob-kids .ob-node { width: 100%; max-width: 300px; }
+
+@media (max-width: 1100px) {
+    .ob-hint { display: block; }
+}
