@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_","collation":{"locale":"simple"}}],"uuid":"12208d7b216b436c8657426a15e295e3","collectionName":"permohonan_persetujuan_teknis_emisi","type":"collection"}

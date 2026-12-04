@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_","collation":{"locale":"simple"}}],"uuid":"2687495f62a846e69bcfc3da43f6df8e","collectionName":"penerbitan_slo_mutu_air","type":"collection"}

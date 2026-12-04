@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_","collation":{"locale":"simple"}}],"uuid":"d9ddbd9dfd17436e9d90a3423cf8322b","collectionName":"pengangkutan_sampah","type":"collection"}

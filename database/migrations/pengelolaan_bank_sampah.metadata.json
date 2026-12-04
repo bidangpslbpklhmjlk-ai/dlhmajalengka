@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_","collation":{"locale":"simple"}}],"uuid":"2c10cb17e2d14bdcb5394431415dbdf9","collectionName":"pengelolaan_bank_sampah","type":"collection"}

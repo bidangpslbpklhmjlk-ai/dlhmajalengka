@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_","collation":{"locale":"simple"}}],"uuid":"b0521e84661a4ef2b487974d17375fdc","collectionName":"galeri_foto","type":"collection"}
