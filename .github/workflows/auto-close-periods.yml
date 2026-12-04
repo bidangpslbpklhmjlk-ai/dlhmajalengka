@@ -1,0 +1,25 @@
+name: Close overdue periods
+
+on:
+  schedule:
+    - cron: '7 17 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  close-overdue-periods:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Close periods through the application API
+        env:
+          CRON_ENDPOINT_URL: ${{ secrets.CRON_ENDPOINT_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          test -n "$CRON_ENDPOINT_URL"
+          test -n "$CRON_SECRET"
+          curl --fail-with-body --silent --show-error \
+            --retry 3 --retry-all-errors --retry-delay 10 \
+            --header "Authorization: Bearer $CRON_SECRET" \
+            "$CRON_ENDPOINT_URL"
