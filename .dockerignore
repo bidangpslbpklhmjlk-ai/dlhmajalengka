@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+database/database.sqlite
+node_modules
+tests
+vendor
+storage/logs
+storage/framework/views/*.php
+bootstrap/cache/*.php
+# Upload pengguna bersifat data personal; jangan ikut ke image container.
+public/uploads/profile/*
+!public/uploads/profile/.gitkeep
+.vercel

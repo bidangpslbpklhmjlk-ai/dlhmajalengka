@@ -1,0 +1,86 @@
+[
+  {
+    "id": "period_1",
+    "title": "SENI 19 MEI 2025",
+    "savedAt": "2026-10-22T03:53:08.848Z",
+    "updatedAt": "2026-10-22T03:53:08.848Z",
+    "categories": [
+      {
+        "name": "ARM ROLL",
+        "trucks": [
+          {"id": "arm_1", "nopol": "E 8175 U", "sopir": "DIDI SUHARDI", "sources": ["PT GLOBAL"], "rit": 5, "tonase": 12.5}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "period_2",
+    "title": "KAMIS 28 AGUSTIS 2025",
+    "savedAt": "2026-10-23T08:00:09.742Z",
+    "updatedAt": "2026-10-23T08:00:09.742Z",
+    "categories": [
+      {
+        "name": "ARM ROLL",
+        "trucks": [
+          {"id": "arm_1", "nopol": "E 8214 U", "sopir": "UKIN", "sources": ["TPS CIGASONG"], "rit": 2, "tonase": 5}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "period_3",
+    "title": "SENIN 01 SEPTEMBER 202",
+    "savedAt": "2026-10-26T01:54:02.967Z",
+    "updatedAt": "2026-10-26T01:54:02.967Z",
+    "categories": [
+      {
+        "name": "APV",
+        "trucks": [
+          {"id": "apv_1", "nopol": "E 9331 XX", "sopir": "ASEP", "sources": ["PERUM GRR"], "rit": 1, "tonase": 1}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "period_4",
+    "title": "SELASA 19 AGUSTUS 2025",
+    "savedAt": "2026-10-23T07:38:55.986Z",
+    "updatedAt": "2026-10-23T07:38:55.986Z",
+    "categories": [
+      {
+        "name": "ARM ROLL",
+        "trucks": [
+          {"id": "arm_1", "nopol": "B 1111 AA", "sopir": "SOPIR LAMA", "sources": ["TPS LAMA"], "rit": 1, "tonase": 2.5}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "period_5",
+    "title": "KAMIS 19 AGUSTUS 2025",
+    "savedAt": "2026-10-23T07:45:18.966Z",
+    "updatedAt": "2026-10-23T07:45:18.966Z",
+    "categories": [
+      {
+        "name": "ARM ROLL",
+        "trucks": [
+          {"id": "arm_1", "nopol": "B 1111 AA", "sopir": "SOPIR BARU", "sources": ["TPS BARU"], "rit": 2, "tonase": 5}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "period_6",
+    "title": "AS",
+    "savedAt": "2026-10-30T02:10:02.995Z",
+    "updatedAt": "2026-10-30T02:10:02.995Z",
+    "categories": [
+      {
+        "name": "ARM ROLL",
+        "trucks": [
+          {"id": "arm_1", "nopol": "E 8175 U", "sopir": "SOLEH", "sources": [""], "rit": 0, "tonase": 0}
+        ]
+      }
+    ]
+  }
+]

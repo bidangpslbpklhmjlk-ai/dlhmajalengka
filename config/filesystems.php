@@ -1,5 +1,9 @@
 <?php
 
+/**
+ Konfigurasi filesystems.php.
+ */
+
 return [
 
     /*

@@ -1,0 +1,12 @@
+:{$PORT:80} {
+    root * /app/public
+    encode zstd gzip
+
+    # Tolak eksekusi skrip di folder upload publik (defense in depth).
+    @uploadedScript path_regexp ^/uploads/.*\.(?i)(php([0-9]?|s)?|phtml|phar|cgi|pl|py|rb|sh)$
+    respond @uploadedScript 403
+
+    php_server {
+        try_files {path} index.php
+    }
+}

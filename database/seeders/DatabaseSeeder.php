@@ -2,24 +2,24 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * Seeder utama untuk mengisi data master/referensi SIPERIT.
+ */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Seed data SIPERIT. Pola firstOrCreate = aman untuk DB eksisting
+     * (tidak menduplikasi dan tidak mengubah data lama).
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Jalankan seeder master sesuai urutan dependensi.
+        $this->call([
+            CategoryTruckSeeder::class,
+            TruckSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }

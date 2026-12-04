@@ -1,5 +1,9 @@
 <?php
 
+/**
+ Konfigurasi queue.php.
+ */
+
 return [
 
     /*

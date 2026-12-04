@@ -1,5 +1,9 @@
 <?php
 
+/**
+ Konfigurasi auth.php.
+ */
+
 use App\Models\User;
 
 return [

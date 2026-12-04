@@ -1,0 +1,15 @@
+# Folder upload publik:-file di sini tidak boleh dijalankan sebagai skrip.
+Options -Indexes -ExecCGI
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|php[0-9]|phtml|phar|pl|py|rb|sh|cgi|htaccess)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+    ForceType application/octet-stream
+    <FilesMatch "\.(png|jpe?g|webp|gif)$">
+        ForceType None
+    </FilesMatch>
+</IfModule>
