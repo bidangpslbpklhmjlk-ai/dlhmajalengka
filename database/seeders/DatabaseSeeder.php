@@ -3,23 +3,30 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $adminPassword = env('ADMIN_DEFAULT_PASSWORD');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (is_string($adminPassword) && $adminPassword !== '') {
+            User::updateOrCreate(
+                ['email' => 'admin@dlhmajalengka.go.id'],
+                [
+                    'name' => 'Petugas DLH Majalengka',
+                    'password' => Hash::make($adminPassword),
+                    'is_admin' => true,
+                    'approved_at' => now(),
+                ]
+            );
+        } else {
+            Log::warning('Admin account was not seeded because ADMIN_DEFAULT_PASSWORD is not configured.');
+        }
+
+        $this->call(WajibPajakSeeder::class);
     }
 }

@@ -35,4 +35,6 @@ return [
         ],
     ],
 
+    'google_script_url' => env('GOOGLE_SCRIPT_URL'),
+
 ];
