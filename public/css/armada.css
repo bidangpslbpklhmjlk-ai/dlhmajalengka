@@ -1,0 +1,538 @@
+/* File: public/css/armada.css */
+:root {
+    --dlh-green: #069cf9;
+    --dlh-green-hover: #0589db;
+    --dlh-green-light: #e6f6fe;
+    --dlh-green-border: #b3e3fd;
+    --dlh-dark: #064e3b;
+    --bg-light: #f1f5f9;
+    --white: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --green-badge-bg: #d6effd;
+    --green-badge-txt: #055f99;
+    --blue-badge-bg: #dbeafe;
+    --blue-badge-txt: #1e40af;
+    --red-badge-bg: #fee2e2;
+    --red-badge-txt: #991b1b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--dlh-dark);
+    color: var(--white);
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1.4rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-logo {
+    background-color: var(--dlh-green);
+    font-weight: 800;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.brand h2 {
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+}
+
+.brand span {
+    font-size: 0.75rem;
+    color: #b3e3fd;
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 1rem 0;
+}
+
+.nav-menu li a {
+    display: block;
+    padding: 0.85rem 1.5rem;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.92rem;
+    border-left: 4px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    border-left-color: #5bc4fb;
+    font-weight: 600;
+    padding-left: 1.75rem;
+}
+
+/* Main Area */
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.topbar {
+    background: var(--white);
+    padding: 1.15rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 1.3rem;
+}
+
+.topbar p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.user-badge {
+    background: var(--dlh-green-light);
+    color: var(--dlh-dark);
+    border: 1px solid var(--dlh-green-border);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.content {
+    padding: 1.75rem 2rem;
+}
+
+/* KPI Cards */
+.kpi-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+    background: var(--white);
+    padding: 1.2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--text-primary);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+}
+
+.kpi-card.border-accent { border-left-color: var(--dlh-green); }
+.kpi-card.border-blue  { border-left-color: #2563eb; }
+.kpi-card.border-red   { border-left-color: #dc2626; }
+
+.kpi-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.kpi-card h3 {
+    font-size: 1.85rem;
+    margin: 0.35rem 0;
+}
+
+.kpi-card small {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.text-accent { color: var(--dlh-green); }
+.text-blue  { color: #2563eb; }
+.text-red   { color: #dc2626; }
+
+/* Panel & Inputs */
+.panel {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    padding: 1.25rem;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    flex: 1;
+}
+
+.filters input {
+    min-width: 260px;
+}
+
+input, select {
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: var(--white);
+}
+
+input:hover, select:hover {
+    border-color: #cbd5e1;
+}
+
+input:focus, select:focus {
+    border-color: var(--dlh-green);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+/* ==========================================
+   SISTEM TOMBOL INTERAKTIF BERTEMA DLH
+   ========================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0.58rem 1.15rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    text-decoration: none;
+}
+
+/* Efek saat kursor di atas tombol */
+.btn:hover {
+    transform: translateY(-1.5px);
+}
+
+/* Efek saat tombol ditekan (Click/Press) */
+.btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* Tombol Utama (Hijau Emerald DLH) */
+.btn-primary {
+    background: linear-gradient(135deg, #35b5fa 0%, #069cf9 100%);
+    color: var(--white);
+    border-color: transparent;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #069cf9 0%, #0589db 100%);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+}
+
+/* Tombol Sekunder / Aksi Tambahan Bertema Hijau Muda */
+.btn-secondary {
+    background: var(--dlh-green-light);
+    color: var(--dlh-dark);
+    border-color: #6ee7b7;
+    box-shadow: 0 1px 2px rgba(5, 150, 105, 0.08);
+}
+
+.btn-secondary:hover {
+    background: #d6effd;
+    border-color: var(--dlh-green);
+    color: #064e3b;
+    box-shadow: 0 3px 8px rgba(5, 150, 105, 0.15);
+}
+
+/* Ukuran Kecil untuk Tabel & Panel Header */
+.btn-sm {
+    padding: 0.36rem 0.78rem;
+    font-size: 0.78rem;
+    border-radius: 6px;
+    margin-right: 4px;
+}
+
+/* Tombol Edit Interaktif (Hijau/Teal Lembut) */
+.btn-edit {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #055f99;
+}
+
+.btn-edit:hover {
+    background: var(--dlh-green);
+    border-color: var(--dlh-green);
+    color: var(--white);
+    box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+}
+
+/* Tombol Hapus Interaktif (Merah Karang) */
+.btn-delete {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c;
+}
+
+.btn-delete:hover {
+    background: #e11d48;
+    border-color: #e11d48;
+    color: var(--white);
+    box-shadow: 0 3px 8px rgba(225, 29, 72, 0.25);
+}
+
+/* Tombol Tutup Modal (X) */
+.btn-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid var(--border-color);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-close:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+/* Tabel Armada + Foto Thumbnail */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+th, td {
+    padding: 0.85rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+th {
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.armada-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.armada-thumb {
+    width: 68px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    background: #f8fafc;
+    flex-shrink: 0;
+}
+
+.nopol-plat {
+    display: inline-block;
+    background: #dc2626;
+    color: var(--white);
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    letter-spacing: 0.6px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-Beroperasi { background: var(--green-badge-bg); color: var(--green-badge-txt); }
+.badge-Standby    { background: var(--blue-badge-bg); color: var(--blue-badge-txt); }
+.badge-Perawatan  { background: var(--red-badge-bg); color: var(--red-badge-txt); }
+
+/* Modal Form & Upload Foto */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    place-items: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal-overlay.show {
+    display: grid;
+}
+
+.modal-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 780px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.18);
+}
+
+.modal-header {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.photo-upload-box label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.image-preview-wrapper {
+    width: 100%;
+    height: 155px;
+    border: 2px dashed #6ee7b7;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dlh-green-light);
+}
+
+.image-preview-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-upload-box input[type="file"] {
+    width: 100%;
+    font-size: 0.78rem;
+    margin-bottom: 0.4rem;
+    padding: 0.4rem;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.photo-upload-box small {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+    display: block;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+}
+
+.form-group {
+    margin-bottom: 0.85rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+}
+
+.modal-footer {
+    padding: 1rem 1.5rem;
+    background: #f8fafc;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+}
+
+@media (max-width: 820px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+}
+

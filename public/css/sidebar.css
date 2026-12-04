@@ -1,0 +1,57 @@
+/* Sidebar admin - gunakan bersama semua halaman admin */
+:root {
+  --sidebar-bg: #069cf9;
+  --sidebar-accent: #069cf929;
+  --sidebar-accent-soft: #069cf929;
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-active: #ffffff;
+}
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  color: #fff;
+  flex-shrink: 0;
+  min-height: 100vh;
+}
+.sidebar .brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 1.4rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+.sidebar .brand-logo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  border-radius: 0;
+  object-fit: contain;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  display: block;
+}
+.sidebar .brand-name, .sidebar .brand h2 { font-size: 1rem; letter-spacing: 0.5px; margin: 0; font-weight: 700; color: #fff; }
+.sidebar .nav-menu { list-style: none; padding: 1rem 0; margin: 0; }
+.sidebar .nav-menu li a {
+  display: block;
+  padding: 0.85rem 1.5rem;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  border-left: 4px solid transparent;
+  transition: all 0.2s ease;
+}
+.sidebar .nav-menu li a:hover,
+.sidebar .nav-menu li a.active {
+  background: var(--sidebar-accent-soft);
+  color: var(--sidebar-text-active);
+  border-left-color: var(--sidebar-accent);
+  font-weight: 600;
+  padding-left: 1.75rem;
+}
+@media (max-width: 768px) {
+  .sidebar { width: 100%; min-height: auto; }
+}

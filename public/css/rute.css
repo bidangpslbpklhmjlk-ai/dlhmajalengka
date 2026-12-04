@@ -1,0 +1,548 @@
+/* File: public/css/rute.css */
+
+.rute-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-header h3 {
+    font-size: 1.05rem;
+}
+
+.panel-header small {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* Kotak Peta Leaflet */
+#map {
+    width: 100%;
+    height: 520px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    z-index: 1;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    align-items: center;
+}
+
+.map-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-tps { background: #069cf9; border: 2px solid #fff; box-shadow: 0 0 0 1px #069cf9; }
+.dot-tpa { background: #dc2626; border: 2px solid #fff; box-shadow: 0 0 0 1px #dc2626; }
+
+.line-sample {
+    width: 24px;
+    height: 4px;
+    background: #069cf9;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+/* Daftar Rute di Panel Kanan */
+.rute-filter {
+    margin-bottom: 1rem;
+}
+
+/* Kolom pencarian + dropdown saran */
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+}
+
+.search-suggest {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.search-suggest[hidden] {
+    display: none;
+}
+
+.search-suggest li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.5rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.search-suggest li:hover,
+.search-suggest li.aktif {
+    background: var(--dlh-green-light);
+}
+
+.saran-nilai {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.saran-jenis {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--text-secondary);
+}
+
+.saran-info {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-suggest li.saran-kosong {
+    color: var(--text-secondary);
+    cursor: default;
+    font-size: 0.82rem;
+}
+
+.search-suggest li.saran-kosong:hover {
+    background: transparent;
+}
+
+.rute-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-height: 475px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.rute-card {
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--dlh-green);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.rute-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.45rem;
+}
+
+.rute-kode {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #e6f6fe;
+    color: var(--dlh-dark);
+    border: 1px solid #b3e3fd;
+    display: inline-block;
+    margin-bottom: 3px;
+}
+
+.rute-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.rute-armada-info {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.45rem;
+}
+
+.rute-waypoints {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    background: #f8fafc;
+    padding: 0.5rem 0.65rem;
+    border-radius: 6px;
+    border: 1px dashed #cbd5e1;
+    line-height: 1.45;
+    margin-bottom: 0.65rem;
+}
+
+.rute-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.77rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.65rem;
+}
+
+.rute-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.rute-actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+/* Tombol "Lihat Jalur di Peta" pada kartu rute (kartu sendiri tetap statis) */
+.btn-lihat-jalur {
+    width: 100%;
+    margin-top: 0.7rem;
+    justify-content: center;
+}
+
+.btn-lihat-jalur.aktif {
+    background: var(--dlh-green);
+    border-color: var(--dlh-green);
+    color: var(--white);
+}
+
+.btn-lihat-jalur.aktif:hover {
+    background: var(--dlh-dark);
+    border-color: var(--dlh-dark);
+    color: var(--white);
+}
+
+.badge-Prioritas { background: #fee2e2; color: #991b1b; }
+.badge-Reguler   { background: #d6effd; color: #055f99; }
+.badge-Khusus    { background: #dbeafe; color: #1e40af; }
+
+/* =================================================
+   MODAL RUTE & BARIS DROPDOWN WAYPOINT INTERAKTIF
+   ================================================= */
+.modal-body-rute {
+    padding: 1.25rem 1.5rem;
+    max-height: 74vh;
+    overflow-y: auto;
+}
+
+.waypoint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.dropdown-route-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    background: #f8fafc;
+    padding: 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+/* Baris Item Waypoint: Sejajar Horizontal (Badge -> Select -> Tombol Hapus) */
+.waypoint-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #ffffff;
+    padding: 0.4rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.waypoint-row:hover {
+    border-color: #6ee7b7;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.06);
+}
+
+.waypoint-step-badge {
+    background-color: var(--dlh-green);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    width: 32px;          /* Lebar dan tinggi sama agar bulat sempurna */
+    height: 32px;
+    border-radius: 50%;   /* Mengubah kotak menjadi lingkaran */
+    display: inline-flex;
+    align-items: center;  /* Posisi angka tepat di tengah vertikal */
+    justify-content: center; /* Posisi angka tepat di tengah horizontal */
+    flex-shrink: 0;
+}
+
+/* Override width: 100% dari .form-group select agar muat satu baris */
+.form-group .waypoint-row select.select-tps-waypoint,
+.form-group .waypoint-row select.select-minggu,
+.form-group .waypoint-row select.select-hari {
+    width: auto;
+    flex: 1;
+    border: 1px solid transparent;
+    background-color: #f8fafc;
+    font-weight: 500;
+}
+
+.form-group .waypoint-row select.select-tps-waypoint:focus,
+.form-group .waypoint-row select.select-minggu:focus,
+.form-group .waypoint-row select.select-hari:focus {
+    background-color: #ffffff;
+    border-color: var(--dlh-green);
+}
+
+/* Tombol Hapus Baris Titik TPS (X) Interaktif */
+.btn-remove-step {
+    width: 34px;
+    height: 34px;
+    background: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #fecdd3;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+
+.btn-remove-step:hover {
+    background: #e11d48;
+    color: #ffffff;
+    border-color: #e11d48;
+    transform: scale(1.06);
+    box-shadow: 0 3px 8px rgba(225, 29, 72, 0.25);
+}
+
+.btn-remove-step:active {
+    transform: scale(0.95);
+}
+
+.tpa-destination-box {
+    margin-top: 0.65rem;
+    padding: 0.6rem 0.9rem;
+    background: #e6f6fe;
+    border: 1px solid #6ee7b7;
+    color: #055f99;
+    border-radius: 8px;
+    font-size: 0.81rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.auto-distance-box input {
+    background: #e6f6fe;
+    border-color: #6ee7b7;
+    color: #055f99;
+    font-weight: 700;
+    cursor: default;
+}
+
+@media (max-width: 980px) {
+    .rute-grid {
+        grid-template-columns: 1fr;
+    }
+    .waypoint-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* =================================================
+   PANEL JADWAL ROTASI 2 MINGGU (ARMADA x 14 HARI)
+   ================================================= */
+.jadwal-panel {
+    margin-top: 1.25rem;
+}
+
+.jadwal-kontrol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+}
+
+.jadwal-cari {
+    width: 230px;
+}
+
+.jadwal-scroll {
+    overflow-x: auto;
+}
+
+.jadwal-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.78rem;
+}
+
+.jadwal-table th,
+.jadwal-table td {
+    padding: 0.55rem 0.4rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.jadwal-table thead th {
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 0.74rem;
+}
+
+.jadwal-table .kepala-minggu {
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.jadwal-table .minggu-dua {
+    border-left: 2px solid #cbd5e1;
+}
+
+.jadwal-table .kolom-armada {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 170px;
+    text-align: left;
+    padding-left: 0.75rem;
+    background: var(--white);
+    border-right: 1px solid var(--border-color);
+}
+
+.jadwal-table thead .kolom-armada {
+    background: #f8fafc;
+}
+
+.armada-nama {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.armada-plat {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.chip-rute {
+    display: inline-block;
+    margin: 1px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border-left: 3px solid var(--dlh-green);
+    background: #f1f5f9;
+    color: var(--text-primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.jadwal-kosong {
+    padding: 1.5rem;
+    color: var(--text-secondary);
+}
+/* =================================================
+   STATUS RUTE (gangguan armada) & KARTU/CHIP TERKAIT
+   ================================================= */
+.rute-status {
+    margin-bottom: 0.5rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.rute-status.nonaktif {
+    background: var(--red-badge-bg);
+    border: 1px solid #fecaca;
+    color: var(--red-badge-txt);
+}
+
+.rute-status.dicover {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+}
+
+/* Chip pada matriks jadwal: rute nonaktif (armada bermasalah) & rute yang dicover armada pengganti */
+.chip-rute.nonaktif {
+    background: var(--red-badge-bg);
+    color: var(--red-badge-txt);
+    text-decoration: line-through;
+    opacity: 0.85;
+}
+
+.chip-rute.cover {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Kolom grid boleh mengecil: tanpa ini peta Leaflet bisa melebarkan kolom & membuat halaman bergeser ke samping */
+.rute-grid > * {
+    min-width: 0;
+}
+
+.empty-waypoint-msg,
+.empty-jadwal-msg {
+    text-align: center;
+    padding: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+}

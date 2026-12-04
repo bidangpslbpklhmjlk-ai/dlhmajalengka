@@ -1,0 +1,129 @@
+/* File: public/css/rute-tambahan.css (halaman Rute Tambahan) */
+
+.panel-judul {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-judul h3 {
+    font-size: 1.05rem;
+}
+
+.panel-judul small {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.toolbar-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: flex-start;
+}
+
+/* Pemberitahuan setelah aksi */
+.notifikasi {
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    background: #e6f6fe;
+    border: 1px solid #b3e3fd;
+    color: #055f99;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.notifikasi[hidden] {
+    display: none;
+}
+
+.notifikasi.peringatan {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+/* Kotak keterangan di dalam form */
+.kotak-info {
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.kotak-info[hidden] {
+    display: none;
+}
+
+.kotak-info.peringatan {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+}
+
+.kotak-info b {
+    color: var(--text-primary);
+}
+
+.modal-body-rt {
+    padding: 1.25rem 1.5rem;
+    max-height: 72vh;
+    overflow-y: auto;
+}
+
+.modal-body-rt textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+/* Tabel */
+.kode-rute {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sel-kecil {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.badge-jenis-gangguan { background: var(--red-badge-bg); color: var(--red-badge-txt); }
+.badge-status-berlangsung { background: #fef3c7; color: #92400e; }
+.badge-status-selesai { background: var(--green-badge-bg); color: var(--green-badge-txt); }
+.badge-belum-dicover { background: var(--red-badge-bg); color: var(--red-badge-txt); }
+.badge-dicover { background: var(--green-badge-bg); color: var(--green-badge-txt); }
+
+.aksi-rt {
+    white-space: nowrap;
+}
+
+.aksi-rt .btn + .btn,
+.aksi-rt .btn + a.btn {
+    margin-left: 0.3rem;
+}
+
+.chip-rute-kecil {
+    display: inline-block;
+    margin: 1px 3px 1px 0;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border-left: 3px solid var(--dlh-green);
+    background: #f1f5f9;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
