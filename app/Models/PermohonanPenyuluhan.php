@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\NotifikasiLayanan;
 use MongoDB\Laravel\Eloquent\Model;
 
 class PermohonanPenyuluhan extends Model
 {
+    use NotifikasiLayanan;
+
     protected $connection = 'mongodb';
     protected $table = 'permohonan_penyuluhan';
 

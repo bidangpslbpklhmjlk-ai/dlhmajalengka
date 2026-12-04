@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Throwable;
 
@@ -16,10 +17,29 @@ class AdminMenu
     {
         $groups = [];
 
+        $admin = Auth::guard('admin')->user();
+        $role = $admin?->role;
+
         foreach (config('admin_menu', []) as $groupKey => $group) {
             $items = array_values(array_filter(
                 $group['items'] ?? [],
-                fn ($item) => isset($item['route']) && Route::has($item['route'])
+                function ($item) use ($role) {
+                    if (! isset($item['route']) || ! Route::has($item['route'])) {
+                        return false;
+                    }
+
+                    // Tanpa login (mis. dari console) semua menu tetap tampil.
+                    if ($role === null) {
+                        return true;
+                    }
+
+                    if ($role === \App\Models\Admin::ROLE_SUPER_ADMIN) {
+                        return true;
+                    }
+
+                    // Menu tanpa keterangan bidang dikhususkan untuk super admin.
+                    return ($item['bidang'] ?? \App\Models\Admin::ROLE_SUPER_ADMIN) === $role;
+                }
             ));
 
             if ($items) {

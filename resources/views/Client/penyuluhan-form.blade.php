@@ -85,7 +85,7 @@
                     <label class="form-label small fw-semibold text-secondary">EMAIL</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fa-brands fa-email"></i></span>
-                        <input type="text" name="email" class="form-control" placeholder="Contoh: example@gmail.com" value="{{ old('email') }}" required>
+                        <input type="email" name="email" class="form-control" placeholder="Contoh: example@gmail.com" value="{{ old('email') }}" required autocomplete="email">
                     </div>
                 </div>
 

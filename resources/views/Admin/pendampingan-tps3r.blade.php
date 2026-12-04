@@ -83,8 +83,8 @@
                                             @endif
                                         </td>
                                         <td>{{ $item->alamat }}</td>
-                                        <td class="text-center">
-                                            <span class="badge bg-warning text-dark">{{ $item->status ?? 'Pending' }}</span>
+                                        <td class="text-center text-nowrap">
+                                            @include('Admin.partials.status-pelayanan', ['item' => $item, 'jenis' => 'pendampingan-tps3r'])
                                         </td>
                                         <td class="text-center text-nowrap">
                                             @if($item->file_surat_permohonan)
@@ -127,5 +127,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>

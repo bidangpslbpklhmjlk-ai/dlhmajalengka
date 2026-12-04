@@ -135,7 +135,7 @@ class UklUplController extends Controller
         }
 
         if ($kirim) {
-            return redirect()->route('client.permohonan=ukl-upl.form')
+            return redirect()->route('client.permohonan-ukl-upl.form')
                 ->with('success', 'Permohonan Pemeriksaan UKL-UPL berhasil dikirim dan akan diperiksa oleh verifikator DLH.');
         }
 

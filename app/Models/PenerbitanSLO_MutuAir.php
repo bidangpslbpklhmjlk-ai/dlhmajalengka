@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\NotifikasiLayanan;
 use MongoDB\Laravel\Eloquent\Model;
 
 class PenerbitanSLO_MutuAir extends Model
 {
+    use NotifikasiLayanan;
+
     protected $connection = 'mongodb';
     protected $table = 'penerbitan_slo_mutu_air';
 

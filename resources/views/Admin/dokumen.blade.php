@@ -252,5 +252,6 @@
         });
     </script>
     @endif
+    @include('Admin.partials.push-notification')
 </body>
 </html>

@@ -27,7 +27,7 @@
                         <h1 class="h4 fw-bold text-dark mb-1">Permohonan Pemeriksaan UKL-UPL</h1>
                         <p class="text-muted small mb-0">Daftar permohonan pemeriksaan UKL-UPL beserta kelengkapan berkasnya.</p>
                     </div>
-                    <a href="{{ route('admin.ukl-upl.export') }}" class="btn btn-success btn-sm px-3 py-2 rounded-3 shadow-sm">
+                    <a href="{{ route('admin.permohonan-ukl-upl.export') }}" class="btn btn-success btn-sm px-3 py-2 rounded-3 shadow-sm">
                         <i class="bi bi-file-earmark-excel me-1"></i> Cetak / Export CSV (Excel)
                     </a>
                 </div>
@@ -41,11 +41,11 @@
 
                 <!-- Search -->
                 <div class="card table-card mb-4 p-3">
-                    <form action="{{ route('admin.ukl-upl.index') }}" method="GET" class="input-group">
+                    <form action="{{ route('admin.permohonan-ukl-upl.index') }}" method="GET" class="input-group">
                         <input type="text" name="search" class="form-control border-0 bg-light" placeholder="Cari penanggung jawab, nama kegiatan, NIB, lokasi, atau email..." value="{{ request('search') }}">
                         <button class="btn btn-success px-4" type="submit"><i class="bi bi-search me-1"></i> Cari</button>
                         @if(request('search'))
-                            <a href="{{ route('admin.ukl-upl.index') }}" class="btn btn-outline-secondary">Reset</a>
+                            <a href="{{ route('admin.permohonan-ukl-upl.index') }}" class="btn btn-outline-secondary">Reset</a>
                         @endif
                     </form>
                 </div>
@@ -60,7 +60,8 @@
                                     <th scope="col" style="width: 22%;">Penanggung Jawab &amp; Kontak</th>
                                     <th scope="col" style="width: 25%;">Kegiatan &amp; Lokasi</th>
                                     <th scope="col" style="width: 10%;">Tanggal Kirim</th>
-                                    <th scope="col" class="text-center" style="width: 30%;">Berkas</th>
+                                    <th scope="col" class="text-center" style="width: 24%;">Berkas</th>
+                                    <th scope="col" class="text-center" style="width: 6%;">Status</th>
                                     <th scope="col" class="text-center" style="width: 8%;">Aksi</th>
                                 </tr>
                             </thead>
@@ -103,7 +104,7 @@
                                                         <ul class="dropdown-menu dropdown-menu-end" style="max-width: 320px;">
                                                             @foreach($item->{$b['field']} as $urut => $berkas)
                                                                 <li>
-                                                                    <a class="dropdown-item" href="{{ route('admin.ukl-upl.berkas', [$item->id, $kode, $urut]) }}" target="_blank">
+                                                                    <a class="dropdown-item" href="{{ route('admin.permohonan-ukl-upl.berkas', [$item->id, $kode, $urut]) }}" target="_blank">
                                                                         <i class="bi bi-file-earmark-pdf me-1"></i>{{ $berkas['nama'] ?? ('Berkas ' . ($urut + 1)) }}
                                                                     </a>
                                                                 </li>
@@ -111,14 +112,17 @@
                                                         </ul>
                                                     </div>
                                                 @else
-                                                    <a href="{{ route('admin.ukl-upl.berkas', [$item->id, $kode]) }}" target="_blank" class="btn btn-sm btn-outline-success mb-1" title="{{ $b['label'] }}">
+                                                    <a href="{{ route('admin.permohonan-ukl-upl.berkas', [$item->id, $kode]) }}" target="_blank" class="btn btn-sm btn-outline-success mb-1" title="{{ $b['label'] }}">
                                                         <i class="bi bi-file-earmark-pdf"></i> {{ \Illuminate\Support\Str::limit($b['label'], 28) }}
                                                     </a>
                                                 @endif
                                             @endforeach
                                         </td>
                                         <td class="text-center text-nowrap">
-                                            <form action="{{ route('admin.ukl-upl.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus permohonan dari {{ e($item->nama_penanggung_jawab) }}? Semua file lampiran juga akan dihapus.')">
+                                            @include('Admin.partials.status-pelayanan', ['item' => $item, 'jenis' => 'permohonan-ukl-upl'])
+                                        </td>
+                                        <td class="text-center text-nowrap">
+                                            <form action="{{ route('admin.permohonan-ukl-upl.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus permohonan dari {{ e($item->nama_penanggung_jawab) }}? Semua file lampiran juga akan dihapus.')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus"><i class="bi bi-trash"></i></button>
@@ -127,7 +131,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="text-center py-5 text-muted">Belum ada permohonan pemeriksaan UKL-UPL.</td>
+                                        <td colspan="7" class="text-center py-5 text-muted">Belum ada permohonan pemeriksaan UKL-UPL.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -146,5 +150,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>

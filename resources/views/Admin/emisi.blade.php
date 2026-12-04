@@ -62,8 +62,9 @@
                                     <th scope="col" style="width: 18%;">Lokasi</th>
                                     <th scope="col" style="width: 15%;">Dokumen</th>
                                     <th scope="col" style="width: 10%;">Tanggal Kirim</th>
-                                    <th scope="col" class="text-center" style="width: 7%;">Berkas</th>
-                                    <th scope="col" class="text-center" style="width: 7%;">Aksi</th>
+                                    <th scope="col" class="text-center" style="width: 4%;">Berkas</th>
+                                    <th scope="col" class="text-center" style="width: 6%;">Status</th>
+                                    <th scope="col" class="text-center" style="width: 4%;">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -113,6 +114,9 @@
                                         @endforeach
                                     </td>
                                     <td class="text-center text-nowrap">
+                                        @include('Admin.partials.status-pelayanan', ['item' => $item, 'jenis' => 'emisi'])
+                                    </td>
+                                    <td class="text-center text-nowrap">
                                         <form action="{{ route('admin.emisi.destroy', $item->_id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus permohonan dari {{ e($item->nama_penanggung_jawab) }}? Semua file lampiran juga akan dihapus.')">
                                             @csrf
                                             @method('DELETE')
@@ -122,7 +126,7 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="8" class="text-center py-5 text-muted">Belum ada permohonan persetujuan teknis emisi.</td>
+                                    <td colspan="9" class="text-center py-5 text-muted">Belum ada permohonan persetujuan teknis emisi.</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -141,5 +145,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>

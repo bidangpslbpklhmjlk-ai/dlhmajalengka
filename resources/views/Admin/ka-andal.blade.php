@@ -60,8 +60,9 @@
                                     <th scope="col" style="width: 18%;">Penanggung Jawab &amp; Kontak</th>
                                     <th scope="col" style="width: 22%;">Kegiatan &amp; Lokasi</th>
                                     <th scope="col" style="width: 10%;">Tanggal Kirim</th>
-                                    <th scope="col" style="width: 38%;">Berkas</th>
-                                    <th scope="col" class="text-center" style="width: 8%;">Aksi</th>
+                                    <th scope="col" style="width: 33%;">Berkas</th>
+                                    <th scope="col" class="text-center" style="width: 5%;">Status</th>
+                                    <th scope="col" class="text-center" style="width: 7%;">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -123,6 +124,9 @@
                                             </div>
                                         </td>
                                         <td class="text-center text-nowrap">
+                                            @include('Admin.partials.status-pelayanan', ['item' => $item, 'jenis' => 'ka-andal'])
+                                        </td>
+                                        <td class="text-center text-nowrap">
                                             <form action="{{ route('admin.ka-andal.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus permohonan dari {{ e($item->nama_penanggung_jawab) }}? Semua file lampiran juga akan dihapus.')">
                                                 @csrf
                                                 @method('DELETE')
@@ -132,7 +136,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="text-center py-5 text-muted">Belum ada permohonan pemeriksaan KA Andal.</td>
+                                        <td colspan="7" class="text-center py-5 text-muted">Belum ada permohonan pemeriksaan KA Andal.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -151,5 +155,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>

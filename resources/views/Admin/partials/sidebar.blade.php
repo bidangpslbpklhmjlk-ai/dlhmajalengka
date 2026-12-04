@@ -6,6 +6,11 @@
 @php
     $active   = $active ?? '';
     $menuGrup = \App\Support\AdminMenu::withCounts();
+
+    $adminSidebar      = Auth::guard('admin')->user();
+    $jumlahNotifikasi  = $adminSidebar
+        ? \App\Models\AdminNotifikasi::jumlahBelumDibaca($adminSidebar)
+        : 0;
 @endphp
 
 <nav id="adminSidebar" tabindex="-1" class="col-md-3 col-lg-2 offcanvas-md offcanvas-start sidebar p-3 shadow">
@@ -36,6 +41,29 @@
                     <i class="bi bi-speedometer2 me-2"></i> Dashboard
                 </a>
             </li>
+
+            <li class="nav-item">
+                <a href="{{ route('admin.notifikasi.index') }}" class="nav-link {{ $active === 'notifikasi' ? 'active' : '' }}">
+                    <i class="bi bi-bell me-2"></i> Notifikasi
+                    @if ($jumlahNotifikasi > 0)
+                        <span class="badge rounded-pill text-bg-danger ms-auto">{{ $jumlahNotifikasi }}</span>
+                    @endif
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{{ route('admin.akun-saya') }}" class="nav-link {{ $active === 'akun-saya' ? 'active' : '' }}">
+                    <i class="bi bi-person-circle me-2"></i> Akun Saya
+                </a>
+            </li>
+
+            @if ($adminSidebar && $adminSidebar->isSuperAdmin())
+                <li class="nav-item">
+                    <a href="{{ route('admin.kelola-akun.index') }}" class="nav-link {{ in_array($active, ['kelola-akun', 'kelola-akun-form'], true) ? 'active' : '' }}">
+                        <i class="bi bi-people-gear me-2"></i> Kelola Akun Admin
+                    </a>
+                </li>
+            @endif
 
             @foreach ($menuGrup as $grupKey => $grup)
                 @php

@@ -16,6 +16,7 @@ class AdiwiyataController extends Controller
         $data = PendaftaranAdiwiyata::when($search, function($query, $search) {
             return $query->where('nama_sekolah', 'like', "%{$search}%")
                          ->orWhere('npsn', 'like', "%{$search}%")
+                         ->orWhere('email', 'like', "%{$search}%")
                          ->orWhere('kecamatan', 'like', "%{$search}%");
         })->latest()->paginate(10);
  
@@ -65,7 +66,7 @@ class AdiwiyataController extends Controller
             "Expires"             => "0"
         );
 
-        $columns = array('No', 'Nama Sekolah', 'NPSN', 'Jenjang', 'Kecamatan', 'WhatsApp PIC', 'Tanggal Pengajuan', 'Status');
+        $columns = array('No', 'Nama Sekolah', 'NPSN', 'Jenjang', 'Kecamatan', 'Email PIC', 'WhatsApp PIC', 'Tanggal Pengajuan', 'Status');
 
         $callback = function() use($pengajuans, $columns) {
             $file = fopen('php://output', 'w');
@@ -80,6 +81,7 @@ class AdiwiyataController extends Controller
                     $row->npsn,
                     $row->jenjang,
                     $row->kecamatan,
+                    $row->email ?? '-',
                     $row->kontak_pic,
                     $row->created_at ? $row->created_at->format('d-m-Y H:i') : '-',
                     $row->status ?? 'Pending'

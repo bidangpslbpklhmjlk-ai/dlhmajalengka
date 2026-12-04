@@ -63,6 +63,7 @@
                                     <th>Usulan Waktu</th>
                                     <th>Tanggal Pengajuan</th>
                                     <th class="text-center">Berkas</th>
+                                    <th class="text-center">Status</th>
                                     <th class="text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -108,6 +109,9 @@
                                         <a href="{{ route('admin.penebangan.berkas', [$item->_id, 'denah']) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Denah Lokasi"><i class="bi bi-map"></i> Denah</a>
                                     </td>
                                     <td class="text-center text-nowrap">
+                                        @include('Admin.partials.status-pelayanan', ['item' => $item, 'jenis' => 'penebangan'])
+                                    </td>
+                                    <td class="text-center text-nowrap">
                                         <form action="{{ route('admin.penebangan.destroy', $item->_id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus permohonan dari {{ e($item->nama_pemohon) }}? Semua file lampiran juga akan dihapus.')">
                                             @csrf
                                             @method('DELETE')
@@ -117,7 +121,7 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="8" class="text-center py-5 text-muted">Belum ada permohonan penebangan pohon.</td>
+                                    <td colspan="9" class="text-center py-5 text-muted">Belum ada permohonan penebangan pohon.</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -136,5 +140,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>

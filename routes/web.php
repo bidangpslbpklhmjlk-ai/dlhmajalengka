@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AkunSayaController;
 use App\Http\Controllers\Admin\ArtikelController as AdminArtikel;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BaganController;
@@ -8,6 +9,9 @@ use App\Http\Controllers\Admin\DokumenController as AdminDokumenController;
 use App\Http\Controllers\Admin\GaleriFotoController;
 use App\Http\Controllers\Admin\GaleriVideoController;
 use App\Http\Controllers\Admin\InovasiController as AdminInovasiController;
+use App\Http\Controllers\Admin\KelolaAkunController;
+use App\Http\Controllers\Admin\NotifikasiController;
+use App\Http\Controllers\Admin\PushSubscriptionController;
 use App\Http\Controllers\Admin\AdiwiyataController as AdminAdiwiyataController;
 use App\Http\Controllers\PelayananController;
 use App\Http\Controllers\PengangkutanController;
@@ -26,6 +30,7 @@ use App\Http\Controllers\PenebanganController;
 use App\Http\Controllers\Admin\PenebanganController as AdminPenebanganController;
 use App\Http\Controllers\SLOMutuAir_Controller;
 use App\Http\Controllers\Admin\SLOMutuAir_Controller as AdminSLOController;
+use App\Http\Controllers\Admin\StatusPelayananController;
 use App\Http\Controllers\AdiwiyataController;
 use App\Http\Controllers\SLOPengumpulanLimbahB3Controller;
 use App\Http\Controllers\Admin\SLOPengumpulanLimbahB3Controller as AdminSLOPengumpulanLimbahB3Controller;
@@ -184,6 +189,36 @@ Route::prefix('portal-dlh')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
         Route::redirect('/admin/dashboard', '/portal-dlh/dashboard');
 
+        // Notifikasi permohonan masuk (semua admin; isi disaring per bidang di controller)
+        Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('admin.notifikasi.index');
+        Route::post('/notifikasi/dibaca-semua', [NotifikasiController::class, 'tandaiSemua'])->name('admin.notifikasi.read-all');
+        Route::post('/notifikasi/{notifikasi}/dibaca', [NotifikasiController::class, 'tandaiDibaca'])->name('admin.notifikasi.read');
+
+        // Push notification perangkat admin (OneSignal Web Push)
+        Route::get('/push/config', [PushSubscriptionController::class, 'config'])->name('admin.push.config');
+        Route::post('/push/subscribe', [PushSubscriptionController::class, 'subscribe'])->name('admin.push.subscribe');
+        Route::post('/push/unsubscribe', [PushSubscriptionController::class, 'unsubscribe'])->name('admin.push.unsubscribe');
+
+        // Tandai status pelayanan: Selesai / Belum (Pending)
+        Route::post('/status-pelayanan/{jenis}/{id}', [StatusPelayananController::class, 'update'])
+            ->name('admin.status-pelayanan.update');
+
+        // Akun sendiri: semua admin bisa mengganti username/password-nya
+        Route::get('/akun-saya', [AkunSayaController::class, 'index'])->name('admin.akun-saya');
+        Route::post('/akun-saya/username', [AkunSayaController::class, 'updateUsername'])->name('admin.akun-saya.username');
+        Route::post('/akun-saya/password', [AkunSayaController::class, 'resetPassword'])->name('admin.akun-saya.password');
+
+        // Kelola seluruh akun: khusus super admin
+        Route::middleware('superadmin')->group(function () {
+            Route::get('/kelola-akun', [KelolaAkunController::class, 'index'])->name('admin.kelola-akun.index');
+            Route::get('/kelola-akun/tambah', [KelolaAkunController::class, 'create'])->name('admin.kelola-akun.create');
+            Route::post('/kelola-akun', [KelolaAkunController::class, 'store'])->name('admin.kelola-akun.store');
+            Route::get('/kelola-akun/{admin}/edit', [KelolaAkunController::class, 'edit'])->name('admin.kelola-akun.edit');
+            Route::put('/kelola-akun/{admin}', [KelolaAkunController::class, 'update'])->name('admin.kelola-akun.update');
+            Route::delete('/kelola-akun/{admin}', [KelolaAkunController::class, 'destroy'])->name('admin.kelola-akun.destroy');
+            Route::post('/kelola-akun/{admin}/password', [KelolaAkunController::class, 'resetPassword'])->name('admin.kelola-akun.password');
+        });
+
         // CRUD Bagan Struktural Admin (URL menjadi: portal-dlh/bagan)
         Route::get('/bagan', [BaganController::class, 'index'])->name('admin.bagan.index');
         Route::post('/bagan', [BaganController::class, 'store'])->name('admin.bagan.store');
@@ -280,7 +315,7 @@ Route::get('/adiwiyata/pendaftaran', [AdiwiyataController::class, 'formAdiwiyata
 Route::post('/adiwiyata/pendaftaran', [AdiwiyataController::class, 'storeAdiwiyata'])->name('client.adiwiyata.store');
 
 // RUTE ADMIN (PORTAL-DLH)
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PPKLH])->group(function () {
     Route::get('/adiwiyata', [AdminAdiwiyataController::class, 'index'])->name('admin.adiwiyata.index');
     Route::get('/adiwiyata/export-csv', [AdminAdiwiyataController::class, 'exportCsv'])->name('admin.adiwiyata.export');
     Route::delete('/adiwiyata/{id}', [AdminAdiwiyataController::class, 'destroy'])->name('admin.adiwiyata.destroy');
@@ -290,7 +325,7 @@ Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
 Route::get('/Pelayanan/Penyuluhan-Lingkungan-Hidup', [PenyuluhanController::class, 'form'])->name('client.penyuluhan.form');
 Route::post('/Pelayanan/Penyuluhan-Lingkungan-Hidup', [PenyuluhanController::class, 'store'])->middleware('throttle:10,1')->name('client.penyuluhan.store');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PPKLH])->group(function () {
     Route::get('/penyuluhan', [AdminPenyuluhanController::class, 'index'])->name('admin.penyuluhan.index');
     Route::get('/penyuluhan/export-csv', [AdminPenyuluhanController::class, 'exportCsv'])->name('admin.penyuluhan.export');
     Route::get('/penyuluhan/{id}/dokumen', [AdminPenyuluhanController::class, 'dokumen'])->name('admin.penyuluhan.dokumen');
@@ -300,17 +335,17 @@ Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
 Route::get('/Pelayanan/Permohonan-Penebangan-Pohon', [PenebanganController::class, 'form'])->name('client.penebangan.form');
 Route::post('/Pelayanan/Permohonan-Penebangan-Pohon', [PenebanganController::class, 'store'])->middleware('throttle:10,1')->name('client.penebangan.store');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PPKLH])->group(function () {
     Route::get('/penebangan', [AdminPenebanganController::class, 'index'])->name('admin.penebangan.index');
     Route::get('/penebangan/export-csv', [AdminPenebanganController::class, 'exportCsv'])->name('admin.penebangan.export');
-    Route::get('/penebangan/{id}/berkas/{jenis}', [AdminPenebanganController::class, 'berkas'])->whereIn('jenis', ['surat', 'foto', 'denah'])->name('admin.penebangan.berkas');
+    Route::get('/penebangan/{id}/berkas/{jenis}', [AdminPenebanganController::class, 'berkas'])->whereIn('jenis', ['surat', 'ktp', 'foto', 'denah'])->name('admin.penebangan.berkas');
     Route::delete('/penebangan/{id}', [AdminPenebanganController::class, 'destroy'])->name('admin.penebangan.destroy');
 });
 
 Route::get('/Pelayanan/Permohonan-Pengangkutan-Sampah', [PengangkutanController::class, 'formPengangkutan'])->name('client.pengangkutan-sampah.form');
 Route::post('/Pelayanan/Permohonan-Pengangkutan-Sampah', [PengangkutanController::class, 'storePengangkutan'])->middleware('throttle:10,1')->name('client.pengangkutan.store');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PSLB3PKLH])->group(function () {
     Route::get('/pengangkutan', [AdminPengangkutanController::class, 'index'])->name('admin.pengangkutan.index');
     Route::get('/pengangkutan/export-csv', [AdminPengangkutanController::class, 'exportCsv'])->name('admin.pengangkutan.export');
     Route::get('/pengangkutan/{id}/dokumen', [AdminPengangkutanController::class, 'dokumen'])->name('admin.pengangkutan.dokumen');
@@ -320,7 +355,7 @@ Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
 Route::get('/Pelayanan/Permohonan-Dukungan-Tenaga-Kebersihan', [TenagaKebersihanController::class, 'formTenagaKebersihan'])->name('client.tenaga-kebersihan.form');
 Route::post('/Pelayanan/Permohonan-PDukungan-Tenaga-Kebersihan', [TenagaKebersihanController::class, 'storeTenagaKebersihan'])->middleware('throttle:10,1')->name('client.tenaga-kebersihan.store');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PSLB3PKLH])->group(function () {
     Route::get('/tenaga-kebersihan', [AdminTenagaKebersihanController::class, 'index'])->name('admin.tenaga-kebersihan.index');
     Route::get('/tenaga-kebersihan/export-csv', [AdminTenagaKebersihanController::class, 'exportCsv'])->name('admin.tenaga-kebersihan.export');
     Route::get('/tenaga-kebersihan/{id}/dokumen', [AdminTenagaKebersihanController::class, 'dokumen'])->name('admin.tenaga-kebersihan.dokumen');
@@ -335,7 +370,7 @@ Route::get('/Pelayanan/Permohonan-Persetujuan-Teknis-Emisi', [\App\Http\Controll
 Route::post('/Pelayanan/Permohonan-Persetujuan-Teknis-Emisi', [\App\Http\Controllers\EmisiController::class, 'store'])->middleware('throttle:10,1')->name('client.emisi.store');
 Route::get('/Pelayanan/Permohonan-Persetujuan-Teknis-Emisi/draf/{token}', [\App\Http\Controllers\EmisiController::class, 'draft'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:30,1')->name('client.emisi.draft');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PSLB3PKLH])->group(function () {
     Route::get('/emisi', [\App\Http\Controllers\Admin\EmisiController::class, 'index'])->name('admin.emisi.index');
     Route::get('/emisi/export-csv', [\App\Http\Controllers\Admin\EmisiController::class, 'exportCsv'])->name('admin.emisi.export');
     Route::get('/emisi/{id}/berkas/{jenis}', [\App\Http\Controllers\Admin\EmisiController::class, 'berkas'])->whereIn('jenis', ['surat', 'identitas', 'legalitas', 'nib', 'lahan', 'integrasi', 'teknis'])->name('admin.emisi.berkas');
@@ -348,7 +383,7 @@ Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
 Route::get('/Pelayanan/Permohonan-Penerbitan-SLO-Pemenuhan-Baku-Mutu-Air-Form', [SLOMutuAir_Controller::class, 'form'])->name('client.slo-mutu-air.form');
 Route::post('/Pelayanan/Permohonan-Penerbitan-SLO-Pemenuhan-Baku-Mutu-Air', [SLOMutuAir_Controller::class, 'store'])->middleware('throttle:10,1')->name('client.slo-mutu-air.store');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PSLB3PKLH])->group(function () {
     Route::get('/slo-mutu-air', [AdminSLOController::class, 'index'])->name('admin.slo-mutu-air.index');
     Route::get('/slo-mutu-air/export-csv', [AdminSLOController::class, 'exportCsv'])->name('admin.slo-mutu-air.export');
     Route::get('/slo-mutu-air/{id}/berkas/{jenis}', [AdminSLOController::class, 'berkas'])->whereIn('jenis', ['nib', 'lingkungan', 'teknis', 'uji', 'sop', 'sertlab'])->name('admin.slo-mutu-air.berkas');
@@ -359,7 +394,7 @@ Route::get('/Pelayanan/Formulir-Permohonan-Surat-Kelayakan-Operasional-Pemenuhan
 Route::post('/Pelayanan/Permohonan-Surat-Kelayakan-Operasional-Pemenuhan-Baku-Mutu-Emisi-Store', [SLOMutuEmisiController::class, 'store'])->middleware('throttle:10,1')->name('client.slo-baku-emisi.store');
 Route::get('/Pelayanan/Permohonan-Surat-Kelayakan-Operasional/draf/{token}', [SLOMutuEmisiController::class, 'draft'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:30,1')->name('client.slo-baku-emisi.draft');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PPKLH])->group(function () {
     Route::get('/slo-baku-emisi', [AdminSLOMutuEmisiController::class, 'index'])->name('admin.slo-baku-emisi.index');
     Route::get('/slo-baku-emisi/export-csv', [AdminSLOMutuEmisiController::class, 'exportCsv'])->name('admin.slo-baku-emisi.export');
     Route::get('/slo-baku-emisi/{id}/berkas/{jenis}', [AdminSLOMutuEmisiController::class, 'berkas'])->whereIn('jenis', ['surat', 'identitas', 'legalitas', 'nib', 'lahan', 'integrasi', 'teknis'])->name('admin.slo-baku-emisi.berkas');
@@ -369,7 +404,7 @@ Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
 Route::get('/Pelayanan/Pendampingan-Pembangunan-Pengelolaan-TPS-3R-Form', [PendampinganTPS3RController::class, 'form'])->name('client.pendampingan-tps3r.form');
 Route::post('/Pelayanan/Pendampingan-Pembangunan-Pengelolaan-TPS-3R-Store', [PendampinganTPS3RController::class, 'store'])->middleware('throttle:10,1')->name('client.pendampingan-tps3r.store');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PSLB3PKLH])->group(function () {
     Route::get('/pendampingan-tps3r', [AdminPendampinganTPS3RController::class, 'index'])->name('admin.pendampingan-tps3r.index');
     Route::get('/pendampingan-tps3r/export-csv', [AdminPendampinganTPS3RController::class, 'exportCsv'])->name('admin.pendampingan-tps3r.export');
     Route::get('/pendampingan-tps3r/{id}/berkas/{jenis}', [AdminPendampinganTPS3RController::class, 'berkas'])->whereIn('jenis', ['surat', 'foto_ktp'])->name('admin.pendampingan-tps3r.berkas');
@@ -379,7 +414,7 @@ Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
 Route::get('/Pelayanan/Pengelolaan-Sampah-Pada-Bank-Sampah-dan-TPS3R-Form', [PengelolaanBankSampahController::class, 'form'])->name('client.pengelolaan-bank-sampah.form');
 Route::post('/Pelayanan/Pengelolaan-Sampah-Pada-Bank-Sampah-dan-TPS3R-Store', [PengelolaanBankSampahController::class, 'store'])->middleware('throttle:10,1')->name('client.pengelolaan-bank-sampah.store');
 
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PSLB3PKLH])->group(function () {
     Route::get('/pengelolaan-bank-sampah', [AdminPengelolaanBankSampahController::class, 'index'])->name('admin.pengelolaan-bank-sampah.index');
     Route::get('/pengelolaan-bank-sampah/export-csv', [AdminPengelolaanBankSampahController::class, 'exportCsv'])->name('admin.pengelolaan-bank-sampah.export');
     Route::get('/pengelolaan-bank-sampah/{id}/berkas/{jenis}', [AdminPengelolaanBankSampahController::class, 'berkas'])->whereIn('jenis', ['surat', 'foto_ktp'])->name('admin.pengelolaan-bank-sampah.berkas');
@@ -393,7 +428,7 @@ Route::get('/Pelayanan/Permohonan-Pemeriksaan-UKL-UPL/draf/{token}', [UklUplCont
 // ==========================================
 // Permohonan Pemeriksaan UKL-UPL (admin, wajib login)
 // ==========================================
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PPLH])->group(function () {
     Route::get('/permohonan-ukl-upl', [AdminUklUplController::class, 'index'])->name('admin.permohonan-ukl-upl.index');
     Route::get('/permohonan-ukl-upl/export-csv', [AdminUklUplController::class, 'exportCsv'])->name('admin.permohonan-ukl-upl.export');
     Route::get('/permohonan-ukl-upl/{id}/berkas/{jenis}/{urut?}', [AdminUklUplController::class, 'berkas'])
@@ -410,7 +445,7 @@ Route::get('/Pelayanan/Permohonan-Pemeriksaan-KA-Andal/draf/{token}', [KaAndalCo
 // ==========================================
 // Permohonan Pemeriksaan KA Andal (admin, wajib login)
 // ==========================================
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PPLH])->group(function () {
     Route::get('/ka-andal', [AdminKaAndalController::class, 'index'])->name('admin.ka-andal.index');
     Route::get('/ka-andal/export-csv', [AdminKaAndalController::class, 'exportCsv'])->name('admin.ka-andal.export');
     Route::get('/ka-andal/{id}/berkas/{jenis}/{urut?}', [AdminKaAndalController::class, 'berkas'])
@@ -427,7 +462,7 @@ Route::get('/Pelayanan/Permohonan-SLO-Limbah-B3/draf/{token}', [SLOPengumpulanLi
 // ==========================================
 // Permohonan SLO Limbah B3 (admin, wajib login)
 // ==========================================
-Route::prefix('portal-dlh')->middleware(['auth:admin'])->group(function () {
+Route::prefix('portal-dlh')->middleware(['auth:admin', 'bidang:' . \App\Models\Admin::BIDANG_PSLB3PKLH])->group(function () {
     Route::get('/slo-limbah-b3', [AdminSLOPengumpulanLimbahB3Controller::class, 'index'])->name('admin.slo-limbah-b3.index');
     Route::get('/slo-limbah-b3/export-csv', [AdminSLOPengumpulanLimbahB3Controller::class, 'exportCsv'])->name('admin.slo-limbah-b3.export');
     Route::get('/slo-limbah-b3/{id}/berkas/{jenis}/{urut?}', [AdminSLOPengumpulanLimbahB3Controller::class, 'berkas'])

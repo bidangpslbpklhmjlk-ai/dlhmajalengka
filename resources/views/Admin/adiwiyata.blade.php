@@ -43,7 +43,7 @@
                 <!-- Form Search Admin -->
                 <div class="card table-card mb-4 p-3">
                     <form action="{{ route('admin.adiwiyata.index') }}" method="GET" class="input-group">
-                        <input type="text" name="search" class="form-control border-0 bg-light" placeholder="Cari Sekolah, NPSN, atau Kecamatan..." value="{{ request('search') }}">
+                        <input type="text" name="search" class="form-control border-0 bg-light" placeholder="Cari Sekolah, NPSN, Email, atau Kecamatan..." value="{{ request('search') }}">
                         <button class="btn btn-success px-4" type="submit"><i class="bi bi-search me-1"></i> Cari</button>
                         @if(request('search'))
                             <a href="{{ route('admin.adiwiyata.index') }}" class="btn btn-outline-secondary">Reset</a>
@@ -62,9 +62,11 @@
                                         <th>Nama Sekolah & NPSN</th>
                                         <th>Jenjang</th>
                                         <th>Kecamatan</th>
+                                        <th>Email PIC</th>
                                         <th>Tanggal Daftar</th>
                                         <th>WhatsApp PIC</th>
                                         <th class="text-center">Dokumen Persyaratan</th>
+                                        <th class="text-center">Status</th>
                                         <th class="text-center">Aksi</th>
                                     </tr>
                                 </thead>
@@ -78,6 +80,15 @@
                                         </td>
                                         <td><span class="badge bg-secondary">{{ $item->jenjang }}</span></td>
                                         <td>{{ $item->kecamatan }}</td>
+                                        <td>
+                                            @if ($item->email)
+                                                <a href="mailto:{{ $item->email }}" class="text-decoration-none small">
+                                                    <i class="bi bi-envelope me-1"></i>{{ $item->email }}
+                                                </a>
+                                            @else
+                                                <span class="text-muted">-</span>
+                                            @endif
+                                        </td>
                                         <td class="text-nowrap">
                                             @php
                                                 $tgl = $item->tanggal_daftar ?? $item->created_at;
@@ -101,6 +112,9 @@
                                             </div>
                                         </td>
                                         <td class="text-center text-nowrap">
+                                            @include('Admin.partials.status-pelayanan', ['item' => $item, 'jenis' => 'adiwiyata'])
+                                        </td>
+                                        <td class="text-center text-nowrap">
                                             <form action="{{ route('admin.adiwiyata.destroy', $item->_id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus pengajuan {{ e($item->nama_sekolah) }}? File PDF juga akan dihapus.')">
                                                 @csrf
                                                 @method('DELETE')
@@ -110,7 +124,7 @@
                                     </tr>
                                     @empty
                                     <tr>
-                                        <td colspan="8" class="text-center py-5 text-muted">Belum ada data pengajuan Adiwiyata.</td>
+                                        <td colspan="10" class="text-center py-5 text-muted">Belum ada data pengajuan Adiwiyata.</td>
                                     </tr>
                                     @endforelse
                                 </tbody>
@@ -132,5 +146,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>

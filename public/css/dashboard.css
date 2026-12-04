@@ -1323,10 +1323,76 @@ header.scrolled {
     text-decoration: underline;
 }
 .footer-quick a i { font-size: 11px; margin-left: 4px; }
+/* ================= TOMBOL LOGIN (BERANDA) ================= */
+.header-login {
+    position: absolute;
+    top: 100%;                 /* tepat di bawah header */
+    right: 24px;
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.3s ease, transform 0.2s ease,
+                opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.header-login:hover,
+.header-login:focus-visible {
+    background-color: rgba(6, 156, 249, 0.85);  /* biru senada header.scrolled */
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.header-login i {
+    font-size: 13px;
+}
+
+/* Saat halaman di-scroll: sembunyikan tombol login, muncul lagi di posisi atas */
+header.scrolled .header-login {
+    right: 32px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+}
 
 @media (max-width: 768px) {
     .footer-quick { grid-template-columns: 1fr 1fr; }
+    .header-login {
+        right: 16px;
+        margin-top: 10px;
+        padding: 6px 12px;
+        font-size: 13px;
+    }
 }
 @media (max-width: 480px) {
     .footer-quick { grid-template-columns: 1fr; }
+    .header-login {
+        right: 12px;
+        margin-top: 8px;
+        padding: 5px 10px;
+        font-size: 12px;
+        gap: 6px;
+        border-radius: 6px;
+    }
+
+    .header-login i {
+        font-size: 11px;
+    }
+
+    header.scrolled .header-login {
+        right: 12px;   /* samakan dengan padding header di layar kecil */
+
+    }
 }

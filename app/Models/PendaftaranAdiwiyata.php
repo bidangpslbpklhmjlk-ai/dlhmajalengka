@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\NotifikasiLayanan;
 use MongoDB\Laravel\Eloquent\Model;
 
 class PendaftaranAdiwiyata extends Model
 {
+    use NotifikasiLayanan;
+
     protected $connection = 'mongodb';
     protected $table = 'pendaftaran_adiwiyata';
 
@@ -14,6 +17,7 @@ class PendaftaranAdiwiyata extends Model
         'npsn',
         'jenjang',
         'kecamatan',
+        'email',
         //'tanggal',
         'kontak_pic',
         'surat_usulan',

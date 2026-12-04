@@ -19,9 +19,10 @@ class HomeController extends Controller
     {
         // Daftar URL atau path asset gambar background yang akan berotasi
         $backgrounds = [
-            asset('assets/img/AlunMJL.jpg'),
             asset('assets/img/bg-dashboard.jpg'),
-            asset('assets/img/staf.jpg'),
+            asset('assets/img/kantor-dashboard-4.jpeg'),
+            asset('assets/img/AlunMJL.jpg'),
+           // asset('assets/img/staf.jpg')
         ];
 
         // 3 berita terbaru untuk section "Berita Terbaru" di beranda

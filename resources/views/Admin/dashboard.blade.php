@@ -55,6 +55,8 @@
                     @endforeach
                 </div>
 
+                @include('Admin.partials.notifikasi-ringkas')
+
                 {{-- Rincian tiap menu: otomatis ikut menu di config/admin_menu.php --}}
                 @foreach ($grup as $g)
                     <div class="d-flex align-items-center gap-2 mb-2 mt-4">
@@ -89,5 +91,6 @@
 
     <!-- Bootstrap 5 JS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>

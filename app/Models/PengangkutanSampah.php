@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\NotifikasiLayanan;
 use MongoDB\Laravel\Eloquent\Model;
 
 class PengangkutanSampah extends Model
 {
+    use NotifikasiLayanan;
+
     protected $connection = 'mongodb';
     protected $table = 'pengangkutan_sampah';
     
@@ -14,6 +17,7 @@ class PengangkutanSampah extends Model
         'no_hp', 
         'email', 
         'alamat', 
-        'surat_permohonan'
+        'surat_permohonan',
+        'status',
     ];
 }

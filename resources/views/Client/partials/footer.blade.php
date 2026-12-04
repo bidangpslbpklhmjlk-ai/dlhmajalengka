@@ -38,8 +38,8 @@
                         <i class="fa-solid fa-phone"></i>
                         <div>
                             <h4>Kontak</h4>
-                            <p>Telp. : (0233)281671</p>
-                            <p>Email : dlh@majalengkakab.go.id</p>
+                            <p>Email    : dlhmedsos26@gmail.com</p>
+                            <p>WhatsApp : 085864500751</p>
                         </div>
                     </div>
                 </div>

@@ -72,24 +72,30 @@
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa-solid fa-layer-group"></i></span>
                             <select name="jenjang" class="form-select" required>
-                                <option value="" selected disabled>-- Pilih Jenjang --</option>
-                                <option value="SD" {{ old('jenjang') == 'SD' ? 'selected' : '' }}>SD / MI</option>
-                                <option value="SMP" {{ old('jenjang') == 'SMP' ? 'selected' : '' }}>SMP / MTs</option>
-                                <option value="SMA" {{ old('jenjang') == 'SMA' ? 'selected' : '' }}>SMA / SMK / MA</option>
+                                <option value="SD/MI" {{ old('jenjang') == 'SD/MI' ? 'selected' : '' }}>SD / MI</option>
+                                <option value="SMP/MTs" {{ old('jenjang') == 'SMP/MTs' ? 'selected' : '' }}>SMP / MTs</option>
+                                <option value="SMA/SMK/MA" {{ old('jenjang') == 'SMA/SMK/MA' ? 'selected' : '' }}>SMA / SMK / MA</option>
                             </select>
                         </div>
                     </div>
                 </div>
 
                 <div class="row">
-                    <div class="col-md-6 mb-3">
+                    <div class="col-md-4 mb-3">
                         <label class="form-label small fw-semibold text-secondary">KECAMATAN</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa-solid fa-location-dot"></i></span>
                             <input type="text" name="kecamatan" class="form-control" placeholder="Nama kecamatan" value="{{ old('kecamatan') }}" required>
                         </div>
                     </div>
-                    <div class="col-md-6 mb-3">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label small fw-semibold text-secondary">EMAIL PIC</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                            <input type="email" name="email" class="form-control" placeholder="example@email.com" value="{{ old('email') }}" required autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
                         <label class="form-label small fw-semibold text-secondary">WHATSAPP PIC</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa-brands fa-whatsapp"></i></span>

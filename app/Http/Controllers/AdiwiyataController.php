@@ -17,8 +17,9 @@ Class AdiwiyataController extends Controller {
             $request->validate([
                 'nama_sekolah'      => 'required|string|max:255',
                 'npsn'              => 'required|numeric',
-                'jenjang'           => 'required|in:SD,SMP,SMA',
+                'jenjang'           => 'required|in:SD/MI,SMP/MTs,SMA/SMK/MA',
                 'kecamatan'         => 'required|string|max:255',
+                'email'             => 'required|email|max:255',
                 'kontak_pic'        => 'required|numeric',
                 //'tanggal_daftar'    => 'required|date|before_or_equal:today',
                 'file_surat_usulan' => 'required|mimes:pdf|max:5120', // Maksimal 5MB
@@ -38,6 +39,7 @@ Class AdiwiyataController extends Controller {
                 'npsn'              => $request->npsn,
                 'jenjang'           => $request->jenjang,
                 'kecamatan'         => $request->kecamatan,
+                'email'             => $request->email,
                 'kontak_pic'        => $request->kontak_pic,
                 //'tanggal_daftar'    => $request->tanggal_daftar,
                 'file_surat_usulan' => $pathSuratUsulan,

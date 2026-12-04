@@ -61,6 +61,7 @@
                                     <th>Kontak</th>
                                     <th>Tanggal Pengajuan</th>
                                     <th class="text-center">Surat</th>
+                                    <th class="text-center">Status</th>
                                     <th class="text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -99,6 +100,9 @@
                                         </a>
                                     </td>
                                     <td class="text-center text-nowrap">
+                                        @include('Admin.partials.status-pelayanan', ['item' => $item, 'jenis' => 'tenaga-kebersihan'])
+                                    </td>
+                                    <td class="text-center text-nowrap">
                                         <form action="{{ route('admin.tenaga-kebersihan.destroy', $item->_id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus permohonan dari {{ e($item->nama_instansi) }}? File surat juga akan dihapus.')">
                                             @csrf
                                             @method('DELETE')
@@ -108,7 +112,7 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="8" class="text-center py-5 text-muted">Belum ada permohonan pengangkutan sampah.</td>
+                                    <td colspan="7" class="text-center py-5 text-muted">Belum ada permohonan tenaga kebersihan.</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -127,5 +131,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>

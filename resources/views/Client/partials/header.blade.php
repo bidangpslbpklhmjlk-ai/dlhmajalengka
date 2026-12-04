@@ -67,7 +67,7 @@
         @endif
 
         <!-- PANEL PENCARIAN HEADER -->
-        <div id="headerSearchPanel" class="header-search-panel" hidden>
+        <div id="headerSearchPanel" class="header-search-panel" aria-hidden="true">
             <form action="{{ route('client.search') }}" method="GET" class="header-search-form" role="search">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                 <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari berita, layanan, dokumen, dan lainnya..." aria-label="Cari di website Dinas Lingkungan Hidup" autocomplete="off">

@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\NotifikasiLayanan;
 use MongoDB\Laravel\Eloquent\Model;
 
 class TenagaKebersihan extends Model
 {
+    use NotifikasiLayanan;
+
     protected $connection = 'mongodb';
     protected $table = 'tenaga_kebersihan';
     
@@ -14,6 +17,7 @@ class TenagaKebersihan extends Model
         'no_hp', 
         'email', 
         'alamat', 
-        'surat_permohonan'
+        'surat_permohonan',
+        'status',
     ];
 }

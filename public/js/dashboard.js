@@ -110,22 +110,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openHeaderSearch() {
         if (!searchPanel) return;
-        searchPanel.hidden = false;
-        if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+        searchPanel.classList.add('is-open');
+        searchPanel.setAttribute('aria-hidden', 'false');
+        if (searchToggle) {
+            searchToggle.setAttribute('aria-expanded', 'true');
+            searchToggle.classList.add('active');
+        }
         closeDrawer();
         if (searchInput) searchInput.focus();
     }
 
     function closeHeaderSearch() {
         if (!searchPanel) return;
-        searchPanel.hidden = true;
-        if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+        searchPanel.classList.remove('is-open');
+        searchPanel.setAttribute('aria-hidden', 'true');
+        if (searchToggle) {
+            searchToggle.setAttribute('aria-expanded', 'false');
+            searchToggle.classList.remove('active');
+        }
     }
 
     if (searchToggle) {
         searchToggle.addEventListener('click', (event) => {
             event.stopPropagation();
-            if (searchPanel.hidden) {
+            if (!searchPanel.classList.contains('is-open')) {
                 openHeaderSearch();
             } else {
                 closeHeaderSearch();
@@ -139,14 +147,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Klik di luar panel menutup panel
     document.addEventListener('click', (event) => {
-        if (!searchPanel || searchPanel.hidden) return;
+        if (!searchPanel || !searchPanel.classList.contains('is-open')) return;
         if (searchPanel.contains(event.target) || (searchToggle && searchToggle.contains(event.target))) return;
         closeHeaderSearch();
     });
 
     // Tombol Escape menutup panel
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && searchPanel && !searchPanel.hidden) {
+        if (event.key === 'Escape' && searchPanel && searchPanel.classList.contains('is-open')) {
             closeHeaderSearch();
             if (searchToggle) searchToggle.focus();
         }

@@ -214,5 +214,6 @@
             if (wrap) wrap.style.display = e.target.value === 'fungsional_bidang' ? '' : 'none';
         });
     </script>
+    @include('Admin.partials.push-notification')
 </body>
 </html>
