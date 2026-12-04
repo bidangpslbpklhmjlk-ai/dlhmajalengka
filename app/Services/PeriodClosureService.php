@@ -8,8 +8,8 @@ use App\Models\Period;
  * Menutup periode terbuka yang sudah lewat tanggal dengan aman walau dijalankan berulang.
  *
  * Satu-satunya implementasi penutupan periode lampau. Dipakai oleh command
- * terjadwal (periode:auto-close); jalur baca periode/riwayat sengaja tidak
- * menulis data agar pemantauan admin tetap read-only.
+ * terjadwal, endpoint cron, dan catch-up saat petugas membuka atau login ke aplikasi.
+ * Pemantauan admin tetap read-only.
  *
  * Sifat idempoten: hanya periode yang masih terbuka dan tanggalnya sebelum
  * hari ini yang diubah. Periode hari ini dan periode yang sudah tertutup

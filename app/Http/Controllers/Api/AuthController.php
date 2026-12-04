@@ -6,6 +6,7 @@ use App\Http\Concerns\ApiResponder;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Models\User;
+use App\Services\PeriodClosureService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -25,7 +26,7 @@ class AuthController extends Controller
     /**
      * Memverifikasi pengguna lalu membuat sesi login Laravel.
      */
-    public function login(LoginRequest $request): JsonResponse
+    public function login(LoginRequest $request, PeriodClosureService $closureService): JsonResponse
     {
         try {
             $data = $request->json()->all();
@@ -58,6 +59,8 @@ class AuthController extends Controller
                 return $this->fail('Akun Anda dinonaktifkan. Hubungi administrator untuk bantuan.', 403);
             }
 
+            $this->closeOverduePeriodsFor($user, $closureService);
+
             // Sesi baru + regenerasi ID melindungi dari session fixation.
             Auth::login($user);
             $request->session()->regenerate();
@@ -78,7 +81,7 @@ class AuthController extends Controller
     /**
      * Mengembalikan status sesi login dan data pengguna saat ini.
      */
-    public function session(Request $request): JsonResponse
+    public function session(Request $request, PeriodClosureService $closureService): JsonResponse
     {
         $user = $request->user();
 
@@ -93,6 +96,10 @@ class AuthController extends Controller
                 'user' => null,
                 'message' => 'Akun Anda dinonaktifkan. Hubungi administrator.',
             ]);
+        }
+
+        if ($user) {
+            $this->closeOverduePeriodsFor($user, $closureService);
         }
 
         return $this->ok([
@@ -137,5 +144,12 @@ class AuthController extends Controller
             'role' => $user->role ?: User::ROLE_USER,
             'is_disabled' => (bool) $user->is_disabled,
         ];
+    }
+
+    private function closeOverduePeriodsFor(User $user, PeriodClosureService $closureService): void
+    {
+        if (! $user->isAdmin()) {
+            $closureService->closeOverdue((int) $user->id);
+        }
     }
 }

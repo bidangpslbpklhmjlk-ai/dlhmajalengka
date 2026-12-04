@@ -77,6 +77,17 @@ SIPERIT merupakan aplikasi berbasis web yang dikembangkan untuk membantu proses 
    php artisan serve
    ```
 
+## Penutupan Periode Otomatis
+
+Periode lampau ditutup saat petugas login atau memulihkan sesi ketika membuka aplikasi sebagai mekanisme catch-up. Untuk pemrosesan harian meskipun aplikasi tidak dibuka, workflow GitHub Actions memanggil endpoint cron sekitar pukul 00.07 WIB.
+
+Atur environment variable `CRON_SECRET` di aplikasi produksi dan GitHub Actions dengan nilai acak yang sama. Tambahkan GitHub Actions secrets berikut di repository yang menjalankan workflow:
+
+- `CRON_ENDPOINT_URL`: URL lengkap endpoint, misalnya `https://domain-aplikasi.example/api/cron/close-periods`.
+- `CRON_SECRET`: secret yang sama dengan `CRON_SECRET` aplikasi.
+
+Workflow terjadwal hanya berjalan jika file workflow berada di branch default repository. Jalankan `php artisan schedule:run` setiap menit melalui cron server juga tetap didukung.
+
 ## Pengembang
 
 Aplikasi SIPERIT dikembangkan untuk mendukung pengelolaan pencatatan ritasi dan tonase pengangkutan sampah.

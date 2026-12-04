@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AdminUserController;
 use App\Http\Controllers\Api\ArmadaController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CloseOverduePeriodsController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\KedatanganController;
 use App\Http\Controllers\Api\PasswordResetRequestController;
@@ -23,6 +24,7 @@ use Illuminate\Support\Facades\Route;
  */
 Route::middleware('web')->group(function () {
     Route::get('/health', [HealthController::class, 'index']);
+    Route::get('/cron/close-periods', CloseOverduePeriodsController::class);
 
     // Autentikasi dan status sesi (closed registration: akun dibuat admin)
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');

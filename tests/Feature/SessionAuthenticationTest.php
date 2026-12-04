@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Period;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -46,6 +47,27 @@ class SessionAuthenticationTest extends TestCase
 
         $this->assertAuthenticatedAs($user);
         $this->assertDatabaseHas('sessions', ['user_id' => $user->id]);
+    }
+
+    public function test_successful_petugas_login_closes_overdue_periods(): void
+    {
+        $this->travelTo('2026-11-19 09:00:00');
+        $user = $this->makeUser();
+        $period = Period::query()->create([
+            'user_id' => $user->id,
+            'title' => 'PERIODE KEMARIN',
+            'date_key' => '2026-11-18',
+            'is_closed' => false,
+            'saved_at' => now()->subDay(),
+        ]);
+
+        $this->postJson('/api/login', [
+            'email' => $user->email,
+            'password' => self::PASSWORD,
+        ])->assertOk()
+            ->assertJsonPath('success', true);
+
+        $this->assertDatabaseHas('periods', ['id' => $period->id, 'is_closed' => 1]);
     }
 
     /**
@@ -112,6 +134,53 @@ class SessionAuthenticationTest extends TestCase
             ->assertStatus(200)
             ->assertJsonPath('authenticated', true)
             ->assertJsonPath('user.id', $user->id);
+    }
+
+    public function test_opening_app_with_existing_petugas_session_closes_overdue_periods(): void
+    {
+        $this->travelTo('2026-11-19 09:00:00');
+        $user = $this->makeUser();
+        $overduePeriod = Period::query()->create([
+            'user_id' => $user->id,
+            'title' => 'PERIODE KEMARIN',
+            'date_key' => '2026-11-18',
+            'is_closed' => false,
+            'saved_at' => now()->subDay(),
+        ]);
+        $todayPeriod = Period::query()->create([
+            'user_id' => $user->id,
+            'title' => 'PERIODE HARI INI',
+            'date_key' => '2026-11-19',
+            'is_closed' => false,
+            'saved_at' => now(),
+        ]);
+
+        $this->actingAs($user)->getJson('/api/session')
+            ->assertOk()
+            ->assertJsonPath('authenticated', true);
+
+        $this->assertDatabaseHas('periods', ['id' => $overduePeriod->id, 'is_closed' => 1]);
+        $this->assertDatabaseHas('periods', ['id' => $todayPeriod->id, 'is_closed' => 0]);
+    }
+
+    public function test_opening_app_with_admin_session_does_not_close_petugas_periods(): void
+    {
+        $this->travelTo('2026-11-19 09:00:00');
+        $admin = $this->makeUser(['email' => 'admin@uji.test', 'role' => User::ROLE_ADMIN]);
+        $petugas = $this->makeUser(['email' => 'petugas@uji.test', 'role' => User::ROLE_USER]);
+        $period = Period::query()->create([
+            'user_id' => $petugas->id,
+            'title' => 'PERIODE LAMPAU',
+            'date_key' => '2026-11-18',
+            'is_closed' => false,
+            'saved_at' => now()->subDay(),
+        ]);
+
+        $this->actingAs($admin)->getJson('/api/session')
+            ->assertOk()
+            ->assertJsonPath('authenticated', true);
+
+        $this->assertDatabaseHas('periods', ['id' => $period->id, 'is_closed' => 0]);
     }
 
     /**
