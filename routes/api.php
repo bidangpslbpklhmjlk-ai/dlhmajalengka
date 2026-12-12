@@ -7,6 +7,7 @@ use App\Http\Middleware\EnsureCheckinAccess;
 use App\Http\Middleware\EnsureDeviceBound;
 use App\Http\Middleware\EnsureGatepassAccess;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\CheckinController;
 
 Route::prefix('v1')->group(function () {
     Route::get('versi-aplikasi', [VersiAplikasiController::class, 'terbaru']);
@@ -29,8 +30,8 @@ Route::prefix('v1')->group(function () {
     });
 
     // Check-in sopir (menu checkin). Route-nya ditambahkan setelah CheckinController API dibuat.
-    Route::middleware(['auth:sanctum', EnsureDeviceBound::class, EnsureCheckinAccess::class])->group(function () {
-        // Route::get('checkin/tugas', [CheckinController::class, 'tugas']);
-        // Route::post('checkin', [CheckinController::class, 'store']);
-    });
+Route::middleware(['auth:sanctum', EnsureDeviceBound::class, EnsureCheckinAccess::class])->group(function () {
+    Route::get('checkin/tugas', [CheckinController::class, 'tugas']);
+    Route::post('checkin', [CheckinController::class, 'store']);
+});
 });

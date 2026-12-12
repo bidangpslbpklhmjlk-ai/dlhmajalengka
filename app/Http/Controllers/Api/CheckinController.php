@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use App\Models\PenugasanHarian;
 
 class CheckinController extends Controller
 {
@@ -22,10 +23,18 @@ class CheckinController extends Controller
     public function __construct(private CheckinService $svc) {}
 
     /** Jadwal hari ini (semua rute aktif), dikelompokkan per armada efektif. */
-    public function tugas()
+    /** Jadwal hari ini (semua rute aktif), per armada efektif. Armada milik sopir yang login ditaruh paling atas. */
+    public function tugas(Request $request)
     {
-        $jadwal = $this->svc->jadwalHari(today());
-        $armada = Armada::whereIn('id', array_keys($jadwal))->get()->keyBy('id');
+        $jadwal    = $this->svc->jadwalHari(today());
+        $armada    = Armada::whereIn('id', array_keys($jadwal))->get()->keyBy('id');
+        $pegawaiId = $request->user()->pegawai?->id;
+
+        // Penugasan hari ini, dikelompokkan per "armada|rute" (sama dengan kunci hasil jadwalHari)
+        $hari = PenugasanHarian::whereDate('tanggal', today())
+            ->where('status', '!=', 'batal')
+            ->get()
+            ->groupBy(fn ($p) => $p->armada_id . '|' . $p->rute_angkut_id);
 
         $tugas = collect();
         foreach ($jadwal as $armadaId => $rutes) {
@@ -51,6 +60,9 @@ class CheckinController extends Controller
                     ];
                 })->values();
 
+                $pg = $hari->get($armadaId . '|' . $ruteId, collect());
+                $p0 = $pg->first();
+
                 $tugas->push([
                     'rute_id'      => (int) $ruteId,
                     'penugasan_id' => collect($b['lokasi'])->pluck('penugasan_id')->filter()->first(),
@@ -58,14 +70,26 @@ class CheckinController extends Controller
                     'rute'         => Label::of($b['rute']),
                     'nomor_polisi' => $armada[$armadaId]->nomor_polisi ?? null,
                     'nama_armada'  => $armada[$armadaId]->nama ?? null,
+                    'milik_saya'   => $pegawaiId !== null && $pg->contains('pegawai_id', $pegawaiId),
+                    'jam_mulai'    => $p0?->jam_mulai ? substr($p0->jam_mulai, 0, 5) : null,
+                    'jam_selesai'  => $p0?->jam_selesai ? substr($p0->jam_selesai, 0, 5) : null,
+                    'dialihkan'    => $pg->contains('dialihkan', true),
                     'lokasi'       => $lokasi,
                 ]);
             }
         }
 
+        // Milik sopir dulu, lalu urut nomor polisi (natural: B 2 sebelum B 10)
+        $urut = $tugas->sort(function ($a, $b) {
+            if ($a['milik_saya'] !== $b['milik_saya']) {
+                return $a['milik_saya'] ? -1 : 1;
+            }
+            return strnatcmp((string) $a['nomor_polisi'], (string) $b['nomor_polisi']);
+        })->values();
+
         return response()->json([
             'tanggal'      => today()->toDateString(),
-            'tugas'        => $tugas->sortBy('nomor_polisi', SORT_NATURAL)->values(),
+            'tugas'        => $urut,
             'jenis_sampah' => JenisSampah::where('aktif', true)->orderBy('nama')->get()
                 ->map(fn ($j) => ['id' => $j->id, 'nama' => Label::of($j)])->values(),
         ]);

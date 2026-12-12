@@ -72,7 +72,7 @@
                 <a href="{{ route('admin.neraca-sampah.show', $l) }}"
                    class="px-3 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">Buka</a>
                 <button type="button"
-                        onclick="openImport('{{ route('admin.neraca-sampah.import', $l) }}', @js($industri->nama . ' · Tahun ' . $tahunLabel($l)), @js(Route::has('admin.neraca-sampah.template') ? route('admin.neraca-sampah.template', $l) : null))"
+                        onclick="openImport('{{ route('admin.neraca-sampah.import', $l) }}', @js($industri->nama . ' · Tahun ' . $tahunLabel($l)), @js(Route::has('admin.neraca-sampah.template') ? route('admin.neraca-sampah.template', $l) : null), @js($bulanImport))"
                         class="px-3 py-1.5 text-xs font-medium text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors">Import</button>
                 <form action="{{ route('admin.neraca-sampah.destroy', $l) }}" method="POST"
                       onsubmit="return confirm('Hapus laporan tahun {{ $tahunLabel($l) }} beserta seluruh data hariannya?')">

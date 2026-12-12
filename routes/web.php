@@ -37,6 +37,10 @@ use App\Http\Controllers\Admin\VersiAplikasiController;
 use App\Http\Controllers\Admin\JadwalArmadaController;
 use App\Http\Controllers\Admin\BankSampahController;
 use App\Http\Controllers\Admin\BsuController;
+use App\Http\Controllers\Admin\MasterIndustriController;
+use App\Http\Controllers\Admin\LimbahB3Controller;
+use App\Http\Controllers\Admin\Lb3MasterController;
+
 
 // ==========================================
 // TES
@@ -270,8 +274,62 @@ Route::middleware('menu:bank-sampah')->prefix('bank-sampah')->name('bank-sampah.
 });
 // --- MASTER INDUSTRI ---
 Route::middleware('menu:industri')->group(function () {
+    Route::get('industri/template', [IndustriController::class, 'template'])->name('industri.template');
+    Route::post('industri/import', [IndustriController::class, 'import'])->name('industri.import');
+    Route::get('industri/export/excel', [IndustriController::class, 'exportExcel'])->name('industri.export.excel');
+    Route::get('industri/export/pdf', [IndustriController::class, 'exportPdf'])->name('industri.export.pdf');
     Route::resource('industri', IndustriController::class)
         ->except(['create', 'edit', 'show'])
         ->parameters(['industri' => 'industri']);
+            Route::get('master-industri', [MasterIndustriController::class, 'index'])->name('master-industri.index');
+    Route::post('master-industri/{tipe}', [MasterIndustriController::class, 'store'])
+        ->whereIn('tipe', ['sektor', 'jenis', 'dokumen'])->name('master-industri.store');
+    Route::put('master-industri/{tipe}/{id}', [MasterIndustriController::class, 'update'])
+        ->whereIn('tipe', ['sektor', 'jenis', 'dokumen'])->whereNumber('id')->name('master-industri.update');
+    Route::delete('master-industri/{tipe}/{id}', [MasterIndustriController::class, 'destroy'])
+        ->whereIn('tipe', ['sektor', 'jenis', 'dokumen'])->whereNumber('id')->name('master-industri.destroy');
+    Route::post('master-industri/{tipe}/{id}/gabung', [MasterIndustriController::class, 'gabung'])
+        ->whereIn('tipe', ['sektor', 'jenis', 'dokumen'])->whereNumber('id')->name('master-industri.gabung');
+});
+
+// --- LIMBAH B3 per industri (bisa dibuka dari menu Industri maupun Limbah B3) ---
+Route::middleware('menu:limbah-b3,industri')->group(function () {
+    Route::get('limbah-b3/industri/{industri}', [LimbahB3Controller::class, 'industri'])->name('limbah-b3.industri');
+});
+// --- LIMBAH B3 ---
+Route::middleware('menu:limbah-b3')->prefix('limbah-b3')->name('limbah-b3.')->group(function () {
+    // Master jenis limbah & pengelola ({tipe} = jenis | pengelola)
+    Route::get('master', [Lb3MasterController::class, 'index'])->name('master.index');
+    Route::post('master/{tipe}', [Lb3MasterController::class, 'store'])
+        ->whereIn('tipe', ['jenis', 'pengelola'])->name('master.store');
+    Route::put('master/{tipe}/{id}', [Lb3MasterController::class, 'update'])
+        ->whereIn('tipe', ['jenis', 'pengelola'])->whereNumber('id')->name('master.update');
+    Route::delete('master/{tipe}/{id}', [Lb3MasterController::class, 'destroy'])
+        ->whereIn('tipe', ['jenis', 'pengelola'])->whereNumber('id')->name('master.destroy');
+
+    // Statis: harus di atas '{laporan}'
+    // template() tidak butuh laporan, jadi satu template untuk semua
+    Route::get('template', [LimbahB3Controller::class, 'template'])->name('template');
+    Route::get('/', [LimbahB3Controller::class, 'index'])->name('index');
+    Route::post('/', [LimbahB3Controller::class, 'store'])->name('store');
+
+    // Satu laporan
+    Route::get('{laporan}', [LimbahB3Controller::class, 'show'])->name('show');
+    Route::delete('{laporan}', [LimbahB3Controller::class, 'destroy'])->name('destroy');
+    Route::patch('{laporan}/status', [LimbahB3Controller::class, 'status'])->name('status');
+    Route::put('{laporan}/catatan', [LimbahB3Controller::class, 'catatan'])->name('catatan');
+    Route::put('{laporan}/saldo', [LimbahB3Controller::class, 'saldo'])->name('saldo');
+    Route::get('{laporan}/cetak', [LimbahB3Controller::class, 'cetak'])->name('cetak');
+    Route::post('{laporan}/import', [LimbahB3Controller::class, 'import'])->name('import');
+
+    // Transaksi
+    Route::post('{laporan}/transaksi', [LimbahB3Controller::class, 'transaksiStore'])->name('transaksi.store');
+    Route::put('{laporan}/transaksi/{transaksi}', [LimbahB3Controller::class, 'transaksiUpdate'])->name('transaksi.update');
+    Route::delete('{laporan}/transaksi/{transaksi}', [LimbahB3Controller::class, 'transaksiDestroy'])->name('transaksi.destroy');
+
+    // Lampiran
+    Route::post('{laporan}/lampiran', [LimbahB3Controller::class, 'lampiranStore'])->name('lampiran.store');
+    Route::get('{laporan}/lampiran/{lampiran}', [LimbahB3Controller::class, 'lampiranDownload'])->name('lampiran.download');
+    Route::delete('{laporan}/lampiran/{lampiran}', [LimbahB3Controller::class, 'lampiranDestroy'])->name('lampiran.destroy');
 });
 });
