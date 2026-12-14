@@ -34,7 +34,9 @@
                     @endforeach
                 </select>
             </form>
-            <a href="{{ route('admin.neraca-sampah.index') }}" class="text-xs font-semibold text-white underline-offset-2 hover:underline">Buka Neraca Sampah</a>
+           @unless(request()->routeIs('admin.neraca-sampah.index'))
+    <a href="{{ route('admin.neraca-sampah.index') }}" class="text-xs font-semibold text-white underline-offset-2 hover:underline">Buka Neraca Sampah</a>
+@endunless
         </div>
     </div>
 

@@ -15,7 +15,7 @@ class Lb3MasterController extends Controller
 {
     public function index()
     {
-        return view('admin.industri.limbah-b3.master', [
+        return view('admin.limbah-b3.master', [
             'jenis'     => JenisLimbahB3::withCount('transaksi')->orderBy('nama')->get(),
             'pengelola' => PengelolaLb3::withCount('transaksi')->orderBy('nama')->get(),
         ]);

@@ -333,18 +333,21 @@ class IndustriController extends Controller
         return redirect()->route('admin.industri.index')->with('success', 'Industri diperbarui');
     }
 
-    public function destroy(Industri $industri)
-    {
-        // Industri yang sudah punya laporan tidak boleh dihapus, cukup dinonaktifkan
-        if (NeracaSampahLaporan::where('industri_id', $industri->id)->exists()) {
-            return redirect()->route('admin.industri.index')
-                ->with('error', 'Industri sudah punya laporan dan tidak bisa dihapus. Nonaktifkan lewat tombol Ubah.');
-        }
+public function destroy(Industri $industri)
+{
+    // Industri yang sudah punya laporan (Non B3 atau B3) tidak boleh dihapus, cukup dinonaktifkan
+    $punyaLaporan = NeracaSampahLaporan::where('industri_id', $industri->id)->exists()
+        || \App\Models\Lb3Laporan::where('industri_id', $industri->id)->exists();
 
-        $industri->delete();
-
-        return redirect()->route('admin.industri.index')->with('success', 'Industri dihapus');
+    if ($punyaLaporan) {
+        return redirect()->route('admin.industri.index')
+            ->with('error', 'Industri sudah punya laporan dan tidak bisa dihapus. Nonaktifkan lewat tombol Ubah.');
     }
+
+    $industri->delete();
+
+    return redirect()->route('admin.industri.index')->with('success', 'Industri dihapus');
+}
 
     // ==========================================
     // IMPORT & TEMPLATE

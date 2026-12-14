@@ -49,8 +49,6 @@
         <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">{{ $message }}</div>
     @enderror
 
-    @include('admin.neraca-sampah._analisis-pelaporan')
-
     {{-- Filter & ekspor --}}
     @php
         $adaFilter = collect($filter)->contains(fn ($v) => $v !== '');
@@ -219,8 +217,6 @@
                         </td>
                         <td class="px-5 py-4 text-center">
                             <div class="flex items-center justify-center gap-2">
-                                <a href="{{ route('admin.limbah-b3.industri', $i) }}"
-   class="px-3 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors">Limbah B3</a>
                                 <button type="button" onclick='openForm(@json($i))'
                                         class="px-3 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">Ubah</button>
                                 <form action="{{ route('admin.industri.destroy', $i) }}" method="POST"

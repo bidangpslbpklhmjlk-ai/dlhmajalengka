@@ -28,6 +28,7 @@ use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class LimbahB3Controller extends Controller
 {
@@ -36,91 +37,98 @@ class LimbahB3Controller extends Controller
     // ==========================================
     // DAFTAR PER TRIWULAN
     // ==========================================
+public function index(Request $request)
+{
+    $q      = trim((string) $request->query('q', ''));
+    $status = in_array($request->query('status'), ['ada', 'belum'], true) ? $request->query('status') : '';
 
-    public function index(Request $request)
-    {
-        $tahun = (int) $request->query('tahun', now()->year);
-        $triwulan = (int) $request->query('triwulan', now()->quarter);
-        if ($triwulan < 1 || $triwulan > 4) {
-            $triwulan = now()->quarter;
-        }
-        $q = trim((string) $request->query('q', ''));
-        $status = (string) $request->query('status', '');
+    // Semua laporan per industri, beserta saldo awal
+    $laporan = Lb3Laporan::with('saldoAwal')->get()->groupBy('industri_id');
 
-        $laporans = Lb3Laporan::where('tahun', $tahun)->where('triwulan', $triwulan)
-            ->with(['transaksi.jenis', 'transaksi.pengelola', 'saldoAwal.jenis', 'lampiran'])
-            ->get()
-            ->keyBy('industri_id');
+    // Total masuk/keluar per laporan, dan tanggal transaksi terakhir
+    $total = Lb3Transaksi::selectRaw('laporan_id, arah, sum(jumlah_kg) as kg, max(tanggal) as terakhir')
+        ->groupBy('laporan_id', 'arah')->get()->groupBy('laporan_id');
 
-        // Industri aktif, ditambah industri nonaktif yang sudah punya laporan di periode ini
-        $baris = Industri::with('sektor')
-            ->where(fn ($w) => $w->where('aktif', 1)->orWhereIn('id', $laporans->keys()))
-            ->when($q !== '', fn ($w) => $w->where('nama', 'like', "%{$q}%"))
-            ->orderBy('nama')
-            ->get()
-            ->map(function ($i) use ($laporans) {
-                $l = $laporans->get($i->id);
+    $semua = Industri::with('sektor')->whereIn('id', $laporan->keys())->get()
+        ->map(function ($i) use ($laporan, $total) {
+            $lap = $laporan[$i->id];
+            $masuk = $keluar = 0.0;
+            $terakhir = null;
+            foreach ($lap as $l) {
+                foreach ($total[$l->id] ?? [] as $t) {
+                    if ($t->arah === 'masuk') $masuk += (float) $t->kg; else $keluar += (float) $t->kg;
+                    $terakhir = max($terakhir, $t->terakhir);
+                }
+            }
+            // Saldo awal hanya dari laporan paling awal (saldo triwulan berikutnya dibawa otomatis)
+            $pertama = $lap->sortBy(fn ($l) => $l->tahun * 10 + $l->triwulan)->first();
+            $awal = (float) $pertama->saldoAwal->sum('jumlah_kg');
 
-                return ['industri' => $i, 'laporan' => $l, 'analisis' => $l ? Lb3Analisis::hitung($l) : null];
-            });
+            return (object) [
+                'id' => $i->id, 'nama' => $i->nama, 'aktif' => (bool) $i->aktif,
+                'sektor' => $i->sektor?->nama,
+                'jumlah' => $lap->count(),
+                'draft' => $lap->where('status', 'draft')->count(),
+                'final' => $lap->where('status', 'final')->count(),
+                'masuk' => $masuk, 'keluar' => $keluar,
+                'sisa' => $awal + $masuk - $keluar,
+                'terakhir' => $terakhir ? Carbon::parse($terakhir) : null,
+            ];
+        });
 
-        $ringkas = [
-            'industri'   => $baris->count(),
-            'final'      => $baris->filter(fn ($b) => $b['laporan']?->status === 'final')->count(),
-            'draft'      => $baris->filter(fn ($b) => $b['laporan']?->status === 'draft')->count(),
-            'belum'      => $baris->filter(fn ($b) => !$b['laporan'])->count(),
-            'masuk'      => $baris->sum(fn ($b) => $b['analisis']['total']['masuk'] ?? 0),
-            'keluar'     => $baris->sum(fn ($b) => $b['analisis']['total']['keluar'] ?? 0),
-            'sisa'       => $baris->sum(fn ($b) => $b['analisis']['total']['sisa'] ?? 0),
-            'peringatan' => $baris->filter(fn ($b) => ($b['analisis']['tinggi'] ?? 0) > 0)->count(),
-        ];
+    $ringkas = [
+        'industri' => $semua->count(),
+        'ada' => $semua->whereNotNull('terakhir')->count(),
+        'masuk' => $semua->sum('masuk'),
+        'keluar' => $semua->sum('keluar'),
+        'sisa' => $semua->sum('sisa'),
+    ];
 
-        $baris = $baris->filter(fn ($b) => match ($status) {
-            'belum'      => !$b['laporan'],
-            'draft',
-            'final'      => $b['laporan']?->status === $status,
-            'peringatan' => ($b['analisis']['tinggi'] ?? 0) > 0,
-            default      => true,
+    $daftar = $semua
+        ->when($q !== '', fn ($c) => $c->filter(fn ($b) => mb_stripos($b->nama, $q) !== false))
+        ->when($status === 'ada', fn ($c) => $c->whereNotNull('terakhir'))
+        ->when($status === 'belum', fn ($c) => $c->whereNull('terakhir'))
+        ->sort(function ($x, $y) {
+            if ($x->terakhir && $y->terakhir) return $y->terakhir <=> $x->terakhir;
+            if ($x->terakhir) return -1;
+            if ($y->terakhir) return 1;
+            return strcasecmp($x->nama, $y->nama);
         })->values();
 
-        $tahunAwal = min(now()->year - 2, (int) (Lb3Laporan::min('tahun') ?: now()->year));
+    $perHalaman = 25;
+    $halaman = LengthAwarePaginator::resolveCurrentPage();
+    $baris = new LengthAwarePaginator(
+        $daftar->forPage($halaman, $perHalaman)->values(), $daftar->count(),
+        $perHalaman, $halaman, ['path' => $request->url(), 'query' => $request->query()]
+    );
 
-        return view('admin.industri.limbah-b3.index', [
-            'baris'     => $baris,
-            'ringkas'   => $ringkas,
-            'tahun'     => $tahun,
-            'triwulan'  => $triwulan,
-            'q'         => $q,
-            'status'    => $status,
-            'tahunList' => range(now()->year + 1, $tahunAwal),
-        ]);
-    }
-
-    /** Semua laporan B3 satu industri, dari triwulan terbaru. Dibuka dari menu Industri. */
-public function industri(Industri $industri)
-{
-    $daftar = Lb3Laporan::where('industri_id', $industri->id)
-        ->with(['transaksi.jenis', 'transaksi.pengelola', 'saldoAwal.jenis', 'lampiran'])
-        ->orderByDesc('tahun')
-        ->orderByDesc('triwulan')
-        ->get()
-        ->map(fn ($l) => ['laporan' => $l, 'analisis' => Lb3Analisis::hitung($l)]);
-
-    $terbaru = $daftar->first();
-    $tahunAwal = min(now()->year - 2, (int) ($daftar->min(fn ($d) => $d['laporan']->tahun) ?: now()->year));
-
-return view('admin.industri.limbahb3', [
-        'industri'  => $industri->loadMissing('sektor'),
-        'daftar'    => $daftar,
-        'terbaru'   => $terbaru,
-        'ringkas'   => [
-            'laporan'    => $daftar->count(),
-            'final'      => $daftar->filter(fn ($d) => $d['laporan']->status === 'final')->count(),
-            'peringatan' => $daftar->sum(fn ($d) => $d['analisis']['tinggi']),
-        ],
-        'tahunList' => range(now()->year + 1, $tahunAwal),
+    return view('admin.limbah-b3.index', [
+        'baris' => $baris, 'ringkas' => $ringkas, 'q' => $q, 'status' => $status,
+        'industriList' => Industri::where('aktif', true)->orderBy('nama')->get(),
     ]);
 }
+
+    /** Riwayat limbah B3 satu industri: empat triwulan dalam setahun */
+    public function industri(Request $request, Industri $industri)
+    {
+        $tahun = (int) $request->query('tahun', now()->year);
+
+        $laporans = Lb3Laporan::where('industri_id', $industri->id)->where('tahun', $tahun)
+            ->with(['transaksi.jenis', 'transaksi.pengelola', 'saldoAwal.jenis', 'lampiran'])
+            ->get()
+            ->keyBy('triwulan');
+
+        $kartu = collect(range(1, 4))->map(function ($tw) use ($laporans) {
+            $l = $laporans->get($tw);
+
+            return ['triwulan' => $tw, 'laporan' => $l, 'analisis' => $l ? Lb3Analisis::hitung($l) : null];
+        });
+
+        $tahunList = Lb3Laporan::where('industri_id', $industri->id)->pluck('tahun')
+            ->push(now()->year)->unique()->sortDesc()->values();
+
+        return view('admin.limbah-b3.industri', compact('industri', 'tahun', 'kartu', 'tahunList'));
+    }
 
     /** Buat laporan (atau buka kalau sudah ada). Sisa laporan sebelumnya jadi saldo awal. */
     public function store(Request $request)
@@ -133,7 +141,7 @@ return view('admin.industri.limbahb3', [
 
         $laporan = Lb3Laporan::where($data)->first();
         if ($laporan) {
-            return redirect()->route('admin.limbah-b3.show', $laporan);
+            return redirect()->route('admin.neraca-sampah.b3.show', $laporan);
         }
 
         $dibawa = 0;
@@ -144,7 +152,7 @@ return view('admin.industri.limbahb3', [
             return $laporan;
         });
 
-        return redirect()->route('admin.limbah-b3.show', $laporan)->with('success', "Laporan {$laporan->label} dibuat."
+        return redirect()->route('admin.neraca-sampah.b3.show', $laporan)->with('success', "Laporan {$laporan->label} dibuat."
             . ($dibawa ? " Saldo awal {$dibawa} jenis limbah dibawa dari laporan sebelumnya." : ''));
     }
 
@@ -184,7 +192,7 @@ return view('admin.industri.limbahb3', [
     {
         $laporan->load(['industri.sektor', 'transaksi.jenis', 'transaksi.pengelola', 'saldoAwal.jenis', 'lampiran']);
 
-        return view('admin.industri.limbah-b3.show', [
+        return view('admin.limbah-b3.show', [
             'laporan'       => $laporan,
             'analisis'      => Lb3Analisis::hitung($laporan),
             'transaksi'     => Lb3Analisis::urut($laporan->transaksi),
@@ -219,7 +227,7 @@ return view('admin.industri.limbahb3', [
         DB::transaction(fn () => $laporan->delete()); // transaksi, saldo, lampiran ikut terhapus (cascade)
         Storage::disk('local')->deleteDirectory("lb3/{$laporan->id}");
 
-        return redirect()->route('admin.limbah-b3.index', $kembali)->with('success', 'Laporan dihapus.');
+        return redirect()->route('admin.neraca-sampah.b3.index', $kembali)->with('success', 'Laporan dihapus.');
     }
 
     public function saldo(Request $request, Lb3Laporan $laporan)
@@ -370,8 +378,13 @@ return view('admin.industri.limbahb3', [
             $tanggal = $this->tanggal($sel('tanggal'));
             if (!$tanggal) {
                 $err[] = 'tanggal tidak dikenali (pakai format dd/mm/yyyy)';
-            } elseif ($tanggal->lt($mulai) || $tanggal->gt($selesai)) {
-                $err[] = 'tanggal ' . $tanggal->format('d/m/Y') . " di luar {$laporan->label}";
+            } else {
+                // Bandingkan tanggal kalender saja, tanpa jam dan zona waktu
+                $tgl = $tanggal->format('Y-m-d');
+
+                if ($tgl < $mulai->toDateString() || $tgl > $selesai->toDateString()) {
+                    $err[] = 'tanggal ' . $tanggal->format('d/m/Y') . " di luar {$laporan->label}";
+                }
             }
 
             $arah = match (mb_strtoupper((string) $teks('arah'))) {
@@ -650,7 +663,7 @@ return view('admin.industri.limbahb3', [
         $laporan->load(['industri', 'transaksi.jenis', 'transaksi.pengelola', 'saldoAwal.jenis', 'lampiran']);
         $nama = preg_replace('/[\\\\\/:*?"<>|]+/', '-', "Logbook LB3 {$laporan->industri->nama} {$laporan->label}");
 
-        return Pdf::loadView('admin.industri.limbah-b3.pdf', [
+        return Pdf::loadView('admin.limbah-b3.pdf', [
                 'laporan'   => $laporan,
                 'analisis'  => Lb3Analisis::hitung($laporan),
                 'transaksi' => Lb3Analisis::urut($laporan->transaksi),
@@ -706,12 +719,9 @@ return view('admin.industri.limbahb3', [
         if ($v === null || $v === '') {
             return null;
         }
-if (is_int($v) || is_float($v)) {
-    // Ambil tahun-bulan-hari saja, lalu buat ulang di zona waktu aplikasi
-    $dt = ExcelDate::excelToDateTimeObject($v);
-
-    return Carbon::create((int) $dt->format('Y'), (int) $dt->format('n'), (int) $dt->format('j'))->startOfDay();
-}
+        if (is_int($v) || is_float($v)) {
+            return Carbon::instance(ExcelDate::excelToDateTimeObject($v))->startOfDay();
+        }
         $v = trim((string) $v);
         if (preg_match('#^(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})$#', $v, $m) && checkdate((int) $m[2], (int) $m[1], (int) $m[3])) {
             return Carbon::create((int) $m[3], (int) $m[2], (int) $m[1])->startOfDay();

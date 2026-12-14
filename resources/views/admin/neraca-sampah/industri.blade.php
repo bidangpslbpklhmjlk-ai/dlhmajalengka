@@ -11,6 +11,8 @@
 
 <div class="max-w-6xl mx-auto space-y-6">
 
+    @include('admin.neraca-sampah._tab-jenis', ['aktif' => 'nonb3', 'industri' => $industri])
+
     <div class="flex justify-between items-start">
         <div>
             <a href="{{ route('admin.neraca-sampah.index') }}" class="text-xs text-slate-500 hover:text-slate-700">&larr; Daftar industri</a>

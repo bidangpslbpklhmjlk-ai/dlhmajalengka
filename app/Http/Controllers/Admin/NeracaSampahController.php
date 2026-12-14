@@ -17,25 +17,97 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use App\Services\NeracaSampahAnalisis;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class NeracaSampahController extends Controller
 {
     public function __construct(private NeracaSampahService $service) {}
 
-    /** Daftar industri yang punya laporan (satu baris per industri) */
-    public function index()
-    {
-        $grup = NeracaSampahLaporan::with('industri')
-            ->orderByDesc('periode_mulai')
-            ->get()
-            ->groupBy('industri_id')
-            ->sortBy(fn ($items) => mb_strtolower($items->first()->industri->nama));
+ public function index(Request $request)
+{
+    $tahun  = (int) $request->query('tahun', now()->year);
+    $q      = trim((string) $request->query('q', ''));
+    $status = in_array($request->query('status'), ['ada', 'belum'], true) ? $request->query('status') : '';
 
-        return view('admin.neraca-sampah.index', [
-            'grup'         => $grup,
-            'industriList' => Industri::where('aktif', true)->orderBy('nama')->get(),
-        ]);
-    }
+    // Jumlah laporan per industri
+    $jumlahLaporan = NeracaSampahLaporan::selectRaw('industri_id, count(*) as jumlah')
+        ->groupBy('industri_id')->pluck('jumlah', 'industri_id');
+
+    // Tanggal data terakhir (semua tahun), dipakai untuk urutan
+    $terakhir = DB::table('neraca_sampah_harian as h')
+        ->join('neraca_sampah_laporan as l', 'l.id', '=', 'h.laporan_id')
+        ->groupBy('l.industri_id')
+        ->selectRaw('l.industri_id, max(h.tanggal) as terakhir')
+        ->pluck('terakhir', 'industri_id');
+
+    // Total dan hari terisi untuk tahun yang dipilih
+    $tahunan = DB::table('neraca_sampah_harian as h')
+        ->join('neraca_sampah_laporan as l', 'l.id', '=', 'h.laporan_id')
+        ->whereBetween('h.tanggal', ["{$tahun}-01-01", "{$tahun}-12-31"])
+        ->groupBy('l.industri_id')
+        ->selectRaw('l.industri_id, sum(h.organik_kg) as o, sum(h.anorganik_kg) as a, sum(h.residu_kg) as r, count(distinct h.tanggal) as hari')
+        ->get()->keyBy('industri_id');
+
+    $semua = Industri::whereIn('id', $jumlahLaporan->keys())->get(['id', 'nama', 'aktif'])
+        ->map(function ($i) use ($jumlahLaporan, $terakhir, $tahunan) {
+            $t = $tahunan[$i->id] ?? null;
+            return (object) [
+                'id'       => $i->id,
+                'nama'     => $i->nama,
+                'aktif'    => (bool) $i->aktif,
+                'jumlah'   => (int) $jumlahLaporan[$i->id],
+                'terakhir' => isset($terakhir[$i->id]) ? Carbon::parse($terakhir[$i->id]) : null,
+                'hari'     => $t ? (int) $t->hari : 0,
+                'o'        => $t ? (float) $t->o : 0,
+                'a'        => $t ? (float) $t->a : 0,
+                'r'        => $t ? (float) $t->r : 0,
+            ];
+        });
+
+    // Ringkasan (sebelum filter pencarian)
+    $ringkas = [
+        'industri' => $semua->count(),
+        'ada'      => $semua->where('hari', '>', 0)->count(),
+        'belum'    => $semua->where('hari', 0)->count(),
+        'kg'       => $semua->sum(fn ($b) => $b->o + $b->a + $b->r),
+    ];
+
+    $daftar = $semua
+        ->when($q !== '', fn ($c) => $c->filter(fn ($b) => mb_stripos($b->nama, $q) !== false))
+        ->when($status === 'ada', fn ($c) => $c->where('hari', '>', 0))
+        ->when($status === 'belum', fn ($c) => $c->where('hari', 0))
+        // Data terakhir paling baru di atas; yang belum punya data di bawah, urut nama
+        ->sort(function ($x, $y) {
+            if ($x->terakhir && $y->terakhir) return $y->terakhir <=> $x->terakhir;
+            if ($x->terakhir) return -1;
+            if ($y->terakhir) return 1;
+            return strcasecmp($x->nama, $y->nama);
+        })
+        ->values();
+
+    $perHalaman = 25;
+    $halaman    = LengthAwarePaginator::resolveCurrentPage();
+    $baris = new LengthAwarePaginator(
+        $daftar->forPage($halaman, $perHalaman)->values(),
+        $daftar->count(),
+        $perHalaman,
+        $halaman,
+        ['path' => $request->url(), 'query' => $request->query()]
+    );
+
+    $tahunList = DB::table('neraca_sampah_harian')->selectRaw('substr(tanggal, 1, 4) as y')->distinct()->pluck('y')
+        ->map(fn ($y) => (int) $y)->push((int) now()->year)->push($tahun)->unique()->sortDesc()->values()->all();
+
+    return view('admin.neraca-sampah.index', [
+        'baris'        => $baris,
+        'ringkas'      => $ringkas,
+        'tahun'        => $tahun,
+        'tahunList'    => $tahunList,
+        'q'            => $q,
+        'status'       => $status,
+        'industriList' => Industri::where('aktif', true)->orderBy('nama')->get(),
+    ]);
+}
 
     /** Halaman satu industri: tahun-tahun laporannya, lengkap dengan bulan di dalamnya */
     public function industri(Industri $industri, NeracaSampahAnalisis $penganalisis)
